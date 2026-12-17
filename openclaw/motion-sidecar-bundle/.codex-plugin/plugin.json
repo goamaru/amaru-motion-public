@@ -1,0 +1,5 @@
+{
+  "name": "amaru-motion-bridge",
+  "version": "0.1.0",
+  "description": "Minimal local-only MCP bundle exposing Amaru Motion context, tools, memory, and optional KITT voice control."
+}

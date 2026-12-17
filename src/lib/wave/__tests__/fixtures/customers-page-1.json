@@ -1,0 +1,25 @@
+{
+  "data": {
+    "business": {
+      "customers": {
+        "pageInfo": { "currentPage": 1, "totalPages": 2 },
+        "edges": [
+          {
+            "node": {
+              "id": "cust-acme",
+              "name": "Acme Workforce Board",
+              "email": "billing@acme.example"
+            }
+          },
+          {
+            "node": {
+              "id": "cust-crestmoor",
+              "name": "Crestmoor Medical School",
+              "email": "ap@hms.example"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

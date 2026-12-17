@@ -1,0 +1,10 @@
+{
+  "data": {
+    "business": {
+      "invoices": {
+        "pageInfo": { "currentPage": 1, "totalPages": 0 },
+        "edges": []
+      }
+    }
+  }
+}

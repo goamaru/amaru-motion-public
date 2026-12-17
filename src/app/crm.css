@@ -1,0 +1,2737 @@
+/* Career Hub tokens and interaction geometry, adapted to Motion's light/dark palette. */
+@theme inline {
+  --color-text: var(--t1);
+  --color-text-muted: var(--t3);
+  --color-text-faint: var(--t4);
+  --color-bg: var(--hub-canvas);
+  --color-border-muted: var(--line-strong);
+  --color-border-faint: var(--line);
+  --color-heat: var(--wb-accent);
+  --color-heat-hover: var(--wb-accent-82);
+  --color-heat-bg: var(--wb-accent-12);
+  --color-blacka-4: var(--fill-1);
+}
+.wb.crm-standalone {
+  grid-template-columns: 0 minmax(0, 1fr) 0 !important;
+}
+/* True black is Arturo's call for the whole app, and Home's last slice moves it into the shared tokens; until then the CRM carries it alone. */
+.dark .crm-workspace,
+.dark .crm-overlay-scope {
+  --hub-canvas: #000000;
+  --hub-card: #0d0d0d;
+  --hub-hover: #1a1a1a;
+  --ink: #000000;
+  --ink-2: #0d0d0d;
+  --t2: #c2bdb8;
+  --t3: #9a958f;
+  /* Faint stays under muted (the shared dark one is brighter than --t3) and above 4.5:1 on a #0d0d0d card. */
+  --t4: #86817b;
+  --line: #292929;
+  --line-strong: #3d3d3d;
+  --fill-1: #121212;
+  --fill-2: #1a1a1a;
+  --fill-3: #242424;
+  /* <html> resolves these from the shared tokens and everything below inherits that colour, so they follow the overrides only when declared again. */
+  --background: var(--hub-canvas);
+  --card: var(--hub-card);
+  --popover: var(--hub-card);
+  --secondary: var(--fill-2);
+  --muted: var(--fill-2);
+  --accent: var(--fill-2);
+  --border: var(--line);
+  --input: var(--line-strong);
+}
+.crm-workspace {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--hub-canvas);
+  color: var(--t1);
+  font-size: 14px;
+}
+.crm-tabs {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 32px 0;
+  overflow: auto;
+  background: var(--hub-card);
+}
+.crm-tabs-title {
+  font-weight: 750;
+  margin-right: 25px;
+  letter-spacing: -0.035em;
+  font-size: 21px;
+  padding-bottom: 15px;
+}
+.crm-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px 18px;
+  border-bottom: 2px solid transparent;
+  color: var(--t3);
+  white-space: nowrap;
+  font-weight: 550;
+}
+.crm-tabs button[aria-current="page"] {
+  border-color: var(--wb-accent);
+  color: var(--wb-accent);
+}
+.crm-tabs button:hover {
+  color: var(--t1);
+}
+.crm-content {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 38px 40px 60px;
+}
+.crm-view {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+.crm-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.crm-page-heading h1 {
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.crm-page-heading p {
+  color: var(--t3);
+  margin-top: 10px;
+  line-height: 1.65;
+  max-width: 700px;
+}
+.crm-kicker {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 650;
+  color: var(--wb-accent);
+  display: block;
+  margin-bottom: 8px;
+}
+.crm-toolbar,
+.crm-record-actions,
+.crm-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.crm-toolbar input,
+.crm-toolbar select {
+  width: auto;
+  margin-top: 0;
+}
+.crm-toolbar {
+  margin: 12px 0;
+}
+.crm-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.crm-section-heading h2,
+.crm-summary h2,
+.crm-settings-section h2 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.crm-section-heading h2 small {
+  color: var(--t3);
+  margin-left: 6px;
+  font-weight: 400;
+}
+.crm-review-list,
+.crm-settings-section {
+  border: 1px solid var(--line);
+  background: var(--hub-card);
+  border-radius: 16px;
+  box-shadow: var(--hub-shadow);
+  overflow: hidden;
+}
+/* Today: one queue at a time, with the side column beside it from 1080px and
+   after it below that. */
+.crm-today {
+  max-width: 1180px;
+}
+.crm-today-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 22px;
+}
+.crm-today-heading h1 {
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+/* The brand's punctuation, not a control. */
+.crm-period {
+  color: var(--wb-accent);
+}
+.crm-today-date {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--t3);
+}
+.crm-synced {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--t3);
+  white-space: nowrap;
+}
+/* Green while the last sync is recent; amber once it is half an hour old. */
+.crm-sync-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.crm-sync-dot[data-fresh] {
+  background: var(--green);
+}
+/* Sync needs attention: an amber note under the heading, not an error. */
+.crm-sync-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: -8px 0 18px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--amber);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  color: var(--t1);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.crm-sync-note .crm-ink-link {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.crm-today-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.crm-today-main {
+  min-width: 0;
+}
+.crm-today-side {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+@media (max-width: 1079px) {
+  /* The column's own hairline stands in for its first group's. */
+  .crm-today-side > .crm-side-group:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+@media (min-width: 1080px) {
+  .crm-today-layout {
+    grid-template-columns: minmax(0, 1fr) 288px;
+    gap: 32px;
+    align-items: start;
+  }
+  .crm-today-side {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+/* The queues: segmented tabs, the selected one a solid pill in the primary
+   colours. Only Due today's count turns red, and only while it waits. */
+.crm-queues {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+/* The tabs scroll sideways if they must. The strip's padding, taken back by
+   an equal negative margin, keeps a whole focus ring inside its scroll box. */
+.crm-queue-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: -4px;
+  padding: 4px;
+  overflow-x: auto;
+}
+.crm-queue {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--t2);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.crm-queue:hover {
+  background: var(--fill-2);
+  color: var(--t1);
+}
+.crm-queue[aria-pressed="true"] {
+  background: var(--hub-primary-fill);
+  color: var(--hub-primary-text);
+  font-weight: 550;
+}
+.crm-queue-count {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--fill-2);
+  color: var(--t2);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.crm-queue[aria-pressed="true"] .crm-queue-count {
+  background: color-mix(in srgb, var(--hub-primary-text) 14%, transparent);
+  color: inherit;
+}
+.crm-queue-count.is-due {
+  background: var(--wb-accent-12);
+  color: var(--wb-accent-82);
+}
+.crm-queue-list {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+/* The queues, Upcoming and a folded side group stay mounted, hidden. A queue's or a side group's own `display: grid` beats the browser's [hidden], and Upcoming is hidden the same way: say it outright, rather than lean on Tailwind's reset. */
+.crm-queue-list[hidden],
+.crm-upcoming[hidden],
+.crm-side-body[hidden] {
+  display: none !important;
+}
+.crm-queue-empty {
+  padding: 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  color: var(--t3);
+  font-size: 13px;
+  text-align: center;
+}
+.crm-today .crm-pagination {
+  padding: 0;
+}
+/* Paging stays quiet: red is for what is due, never for a link. */
+.crm-page-link {
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--t3);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.crm-page-link:hover {
+  color: var(--t1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* Upcoming: the next business day's cards, then the rest as one list. */
+.crm-next-day {
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--t3);
+}
+.crm-scheduled-heading {
+  margin: 22px 0 10px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.crm-scheduled {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--hub-card);
+}
+.crm-scheduled-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.crm-scheduled-row:first-child {
+  border-top: 0;
+}
+/* The whole row opens the lead person; the names are buttons of their own. */
+.crm-scheduled-row[data-opens] {
+  cursor: pointer;
+}
+.crm-scheduled-row[data-opens]:hover {
+  background: var(--hub-hover);
+}
+.crm-scheduled-date {
+  flex-shrink: 0;
+  width: 78px;
+  font-size: 12px;
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+}
+.crm-scheduled-main {
+  flex: 1;
+  min-width: 0;
+}
+.crm-scheduled-who {
+  display: block;
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+.crm-scheduled-what {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--t3);
+  overflow-wrap: anywhere;
+}
+/* An upcoming meeting's line: its title where the names go, weighted like
+   them, and the time it starts under the date. */
+.crm-scheduled-title {
+  display: block;
+  color: var(--t1);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.crm-scheduled-date small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--t3);
+}
+.crm-scheduled-more,
+.crm-scheduled-note {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--t3);
+  font-size: 12.5px;
+  text-align: center;
+}
+.crm-scheduled-more {
+  cursor: pointer;
+}
+.crm-scheduled-more:first-child,
+.crm-scheduled-note:first-child {
+  border-top: 0;
+}
+.crm-scheduled-more:hover {
+  background: var(--hub-hover);
+  color: var(--t1);
+}
+.crm-scheduled .crm-error {
+  margin: 10px 14px;
+}
+/* The side column: two folded groups and a footer. */
+.crm-side-group {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.crm-side-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.crm-side-group > summary::-webkit-details-marker {
+  display: none;
+}
+.crm-side-group > summary > svg {
+  flex-shrink: 0;
+  color: var(--t3);
+  transition: transform 0.15s;
+}
+.crm-side-group[open] > summary > svg {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .crm-side-group > summary > svg {
+    transition: none;
+  }
+}
+.crm-side-name {
+  flex: 1;
+  min-width: 0;
+}
+.crm-side-count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--fill-2);
+  color: var(--t3);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.crm-side-description {
+  margin: 7px 0 0 24px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--t3);
+}
+.crm-side-body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 14px;
+}
+.crm-side-empty {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--t3);
+}
+/* Cards and Needs a look, narrowed to the column. */
+.crm-side-body .crm-card {
+  padding: 14px 14px 0;
+}
+.crm-side-body .crm-card-actions {
+  margin: 14px -14px 0;
+  padding: 9px 10px 7px;
+}
+.crm-side-body .crm-review-list {
+  margin-top: 0;
+  padding: 14px;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.crm-side-body .crm-review-list .crm-section-heading h2 {
+  font-size: 13px;
+}
+.crm-side-body .crm-review-item {
+  margin: 12px 0 0;
+  padding: 12px;
+  font-size: 12.5px;
+}
+.crm-side-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--hub-card);
+}
+.crm-side-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 11px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  cursor: pointer;
+}
+.crm-side-row:first-child {
+  border-top: 0;
+}
+.crm-side-row:hover {
+  background: var(--hub-hover);
+}
+.crm-side-row-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+.crm-chip-top10 {
+  border-color: transparent;
+  background: var(--wb-accent-12);
+  color: var(--wb-accent-82);
+}
+.crm-side-foot {
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--t3);
+}
+/* Focus and hover on the page's own controls are ink, as inside the card:
+   each focus selector outranks the app's red ring on every button and link. */
+.crm-today .crm-queue:focus-visible,
+.crm-today .crm-side-group > summary:focus-visible,
+.crm-today .crm-pagination :focus-visible,
+.crm-today .crm-scheduled :focus-visible,
+.crm-today .crm-side-row :focus-visible {
+  outline: 2px solid var(--t2);
+  outline-offset: 2px;
+}
+/* The scheduled list clips at its edges, so its full-width buttons ring
+   inside themselves. */
+.crm-today .crm-scheduled .crm-scheduled-more:focus-visible {
+  outline: 2px solid var(--t2);
+  outline-offset: -4px;
+}
+.crm-today .crm-scheduled .crm-record-link:hover,
+.crm-today .crm-side-row .crm-record-link:hover {
+  color: var(--t1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .crm-today-heading {
+    margin-bottom: 14px;
+  }
+  .crm-today-heading h1 {
+    font-size: 24px;
+  }
+  .crm-queues {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+  .crm-queue-tabs {
+    gap: 3px;
+  }
+  .crm-queue {
+    gap: 7px;
+    height: 38px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .crm-queue-count {
+    font-size: 10px;
+  }
+}
+.crm-timeline-title {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  justify-content: space-between;
+}
+.crm-timeline-title time {
+  color: var(--t3);
+  font-size: 11px;
+  white-space: nowrap;
+}
+/* A Today card: who, what, their words, one quiet note, and two rows of
+   actions on a darker strip along the bottom. */
+.crm-card {
+  min-width: 0;
+  padding: 18px 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--hub-card);
+}
+.crm-card-who {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+/* The whole row opens the lead person; the names are links of their own. */
+.crm-card-who[data-opens] {
+  cursor: pointer;
+}
+.crm-card-who[data-opens]:hover .crm-card-names > .crm-record-link:first-of-type {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.crm-card-who .crm-avatar {
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--t2);
+}
+.crm-card-names {
+  flex: 1;
+  min-width: 0;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+.crm-card-names .crm-record-link {
+  font-weight: inherit;
+}
+.crm-card-waiting-on {
+  font-weight: 400;
+  color: var(--t3);
+}
+.crm-sep {
+  margin: 0 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--t3);
+}
+.crm-card-company {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--t3);
+}
+.crm-card-when {
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding-top: 4px;
+  font-size: 11px;
+  color: var(--t3);
+  white-space: nowrap;
+}
+.crm-card-when[data-tone="due"] {
+  font-weight: 600;
+  color: var(--wb-accent-82);
+}
+.crm-card-when[data-tone="soon"] {
+  font-weight: 600;
+  color: var(--amber);
+}
+/* One row that never wraps its parts: a subject too long for one line wraps
+   inside itself, beside its icon, instead of dropping under it. */
+.crm-card-subject {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--t3);
+  overflow-wrap: anywhere;
+}
+.crm-card-subject svg,
+.crm-card-subject .crm-chip {
+  flex-shrink: 0;
+}
+/* Both sit on the middle of the first 18px line. */
+.crm-card-subject svg {
+  margin-top: 2.5px;
+}
+.crm-card-subject .crm-chip {
+  margin-top: -2px;
+}
+.crm-card-subject > span {
+  min-width: 0;
+}
+/* Their words: the newest message at full strength. A click opens the whole
+   conversation in its place. */
+.crm-card-words {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--hub-bubble);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.crm-card-words:hover {
+  background: var(--hub-bubble-hover);
+}
+.crm-card-you {
+  color: var(--t2);
+}
+.crm-card-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 9px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--t3);
+}
+.crm-card-note svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.crm-card-actions {
+  margin: 16px -20px 0;
+  padding: 11px 16px 9px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 11px 11px;
+  background: var(--hub-strip);
+}
+.crm-card-row1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.crm-card-spacer {
+  flex: 1;
+}
+.crm-card-row2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.crm-card-resolve,
+.crm-card-mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.crm-card-mail {
+  margin-left: auto;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+.crm-card-mail:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+/* One solid button per card, Reply or Follow up, in ink on light and
+   near-white on dark. Never red: red is for Send and for what is due. */
+.crm-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--hub-primary-fill);
+  border-radius: 10px;
+  background: var(--hub-primary-fill);
+  color: var(--hub-primary-text);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.crm-btn-primary:hover {
+  opacity: 0.88;
+}
+.crm-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--hub-card);
+  color: var(--t1);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.crm-btn-secondary:hover {
+  background: var(--hub-hover);
+}
+.crm-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--t2);
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.crm-btn-quiet:hover {
+  background: var(--hub-hover);
+  color: var(--t1);
+}
+.crm-btn-primary:disabled,
+.crm-btn-secondary:disabled,
+.crm-btn-quiet:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.crm-card-row2 .crm-btn-quiet {
+  height: 32px;
+  gap: 5px;
+  padding: 0 6px;
+  font-size: 11.5px;
+  color: var(--t3);
+}
+.crm-card-row2 .crm-btn-quiet:hover {
+  color: var(--t1);
+}
+.crm-card-mail .crm-btn-icon {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+.crm-btn-label {
+  display: none;
+}
+/* A text action that reads as a link without being red (red is for what is due and for Send): ink, underlined. The waiting card's Undo, the recap dialog's calendar link, Try again, and the review questions' paging and Ignore. */
+.crm-ink-link {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--t1);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.crm-ink-link:hover:not(:disabled) {
+  text-decoration-thickness: 2px;
+}
+.crm-ink-link:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* The card's ink ring, above the app's red one on every button and link, and the same in Today's side column and inside a dialog, which sit outside the card. */
+.crm-card .crm-ink-link:focus-visible,
+.crm-today .crm-ink-link:focus-visible,
+.crm-overlay-scope .crm-ink-link:focus-visible {
+  outline: 2px solid var(--t2);
+  outline-offset: 2px;
+}
+.crm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--fill-2);
+  color: var(--t2);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+button.crm-chip {
+  cursor: pointer;
+}
+button.crm-chip:hover {
+  background: var(--fill-3);
+  color: var(--t1);
+}
+.crm-chip-linkedin,
+.crm-chip-meeting {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--blue) 13%, transparent);
+  color: var(--blue);
+}
+/* Focus and hover inside the card are ink, not red: red stays for what is
+   due. Each focus selector outranks the app's red ring on every button and
+   link (.motion-app button:focus-visible). */
+.crm-card .crm-card-who .crm-record-link:focus-visible,
+.crm-card .crm-card-subject :focus-visible,
+.crm-card .crm-card-words:focus-visible,
+.crm-card .crm-waiting-lines :focus-visible,
+.crm-card .crm-card-actions :focus-visible {
+  outline: 2px solid var(--t2);
+  outline-offset: 2px;
+}
+.crm-card .crm-record-link:hover {
+  color: var(--t1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .crm-card {
+    padding: 15px 15px 0;
+  }
+  .crm-card-actions {
+    margin: 14px -15px 0;
+    padding: 10px 10px 8px;
+  }
+  /* The company drops under the name. */
+  .crm-card-company {
+    display: block;
+  }
+  .crm-card-names .crm-sep {
+    display: none;
+  }
+  .crm-card-row1 .crm-btn-primary,
+  .crm-card-row1 .crm-btn-secondary,
+  .crm-card-row1 .crm-btn-quiet,
+  .crm-card-row2 .crm-btn-quiet {
+    height: 40px;
+  }
+  .crm-card-row2 {
+    gap: 0;
+    align-items: flex-start;
+  }
+  .crm-card-resolve {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  /* A reply has four ways to close it (Replied elsewhere, Done, No action
+     needed, Not interested), too many for one line: two lines of two, not
+     three and one left over. */
+  .crm-card-resolve:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: start;
+  }
+  /* The Gmail icons take a line of their own, with their short labels.
+     Spam starts that line, so it never wraps alone under three buttons.
+     Their own padding spaces Move, Delete and Open in Email, so all three
+     fit beside Spam on a 390px phone; on a narrower one the last of them
+     goes under the others, not Spam on its own, and Spam stays level with
+     the first of them. */
+  .crm-card-mail {
+    flex: 1 1 0;
+    justify-content: flex-end;
+    gap: 0;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .crm-card-mail .crm-btn-icon {
+    width: auto;
+    padding: 0 6px;
+  }
+  .crm-card-mail .crm-btn-label {
+    display: inline;
+  }
+}
+.crm-email-thread {
+  margin-top: 12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.crm-email-thread .thread-stack {
+  max-width: 100%;
+}
+/* The Email screen's reply box on a Today card, laid out as in Email. */
+.crm-today-reply {
+  margin-top: 12px;
+  min-width: 0;
+}
+.crm-today-reply .read-reply {
+  padding: 0;
+  border-top: 0;
+}
+.crm-today-reply .read-reply-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+.crm-today-reply .read-reply-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--hub-card);
+}
+.crm-today-reply .read-reply-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+  gap: 8px;
+}
+.crm-today-reply .read-reply-ghosts {
+  gap: 3px;
+}
+.crm-today-reply .read-reply-ghost {
+  padding: 7px;
+}
+.crm-today-reply .read-reply-editor-body {
+  max-height: 220px;
+  overflow-y: auto;
+}
+.crm-today-reply .crm-email-thread-error,
+.crm-today-reply .crm-today-reply-draft {
+  margin-bottom: 8px;
+}
+/* After a reply: who you are waiting on and when you'll be reminded. */
+.crm-waiting-lines {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.crm-waiting-lines li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--t2);
+  overflow-wrap: anywhere;
+}
+.crm-waiting-lines svg {
+  flex-shrink: 0;
+  color: var(--t3);
+}
+.crm-waiting-lines button {
+  font-size: 12px;
+}
+.crm-waiting-failed {
+  color: var(--red);
+}
+.crm-empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--t3);
+  line-height: 1.7;
+}
+.crm-empty h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--t1);
+}
+.crm-empty button {
+  margin-top: 14px;
+}
+.crm-muted {
+  color: var(--t3);
+  line-height: 1.6;
+}
+.crm-error {
+  margin: 12px 0;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: var(--wb-accent-12);
+  color: var(--red);
+  line-height: 1.5;
+  font-size: 13px;
+}
+/* Older data stayed on screen: a note, not an error. */
+.crm-refresh-notice {
+  max-width: 1380px;
+  margin: 0 auto 14px;
+  color: var(--t3);
+  line-height: 1.5;
+  font-size: 13px;
+}
+.crm-record-link {
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 550;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 3px;
+}
+.crm-record-link:hover {
+  color: var(--wb-accent);
+  text-decoration: underline;
+}
+.crm-record-link:focus-visible {
+  outline: 2px solid var(--wb-accent);
+  outline-offset: 3px;
+}
+.crm-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 100px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  background: var(--fill-1);
+  color: var(--t3);
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.crm-badge-hot {
+  color: var(--wb-accent);
+  border-color: var(--wb-accent-20);
+  background: var(--wb-accent-12);
+}
+.crm-badge-blue {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+  border-color: color-mix(in srgb, var(--blue) 20%, transparent);
+}
+.crm-list-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.crm-list-filters input,
+.crm-list-filters select {
+  width: auto;
+  min-width: 100px;
+  max-width: 200px;
+  margin: 0;
+}
+.crm-search {
+  position: relative;
+  flex: 1 1 240px;
+}
+.crm-search svg {
+  position: absolute;
+  top: 13px;
+  left: 10px;
+  color: var(--t4);
+}
+.crm-search input {
+  width: 100%;
+  max-width: none;
+  padding-left: 34px;
+}
+.crm-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--t3);
+  font-size: 13px;
+}
+.crm-check input {
+  min-width: 0;
+  width: 16px;
+  accent-color: var(--wb-accent);
+}
+.crm-table-scroll {
+  overflow: auto;
+}
+.crm-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+.crm-table th {
+  padding: 13px 20px;
+  background: var(--fill-1);
+  color: var(--t3);
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.crm-table td {
+  padding: 15px 20px;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+  vertical-align: top;
+}
+.crm-table td small {
+  display: block;
+  color: var(--t3);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.crm-table tr:hover td {
+  background: var(--fill-1);
+}
+.crm-table a {
+  color: var(--wb-accent);
+}
+.crm-table .crm-tick {
+  width: 1%;
+  padding-right: 0;
+}
+.crm-tick input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--wb-accent);
+}
+/* A deleted record opened from an old link or an email address. */
+.crm-record-deleted {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--fill-1);
+  color: var(--t2);
+}
+/* What to do with the ticked rows, between the filters and the list. */
+.crm-bulk-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--fill-1);
+  font-size: 13px;
+  color: var(--t2);
+}
+.crm-pagination {
+  padding: 14px 20px;
+  font-size: 12px;
+  color: var(--t3);
+  justify-content: flex-end;
+}
+.crm-pagination > span {
+  margin-right: auto;
+}
+.crm-board {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  align-items: flex-start;
+  padding-bottom: 20px;
+}
+.crm-board-column {
+  min-width: 245px;
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--fill-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 260px;
+}
+.crm-board-column > header {
+  padding: 5px 3px 15px;
+}
+.crm-board-column h2 {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.crm-board-column h2 span {
+  color: var(--t3);
+  font-size: 12px;
+}
+.crm-board-column > header p {
+  color: var(--t3);
+  font-size: 12px;
+  margin-top: 6px;
+}
+/* A click anywhere on a deal's card but its controls opens the deal. Hover
+   firms its edge and tints it, as on a deal row: the hover colour Today's
+   rows take is the column's own, and the card would sink into it. */
+.crm-deal-card {
+  padding: 16px;
+  background: var(--hub-card);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  box-shadow: var(--hub-shadow);
+  cursor: pointer;
+}
+.crm-deal-card:hover {
+  border-color: var(--line-strong);
+  background: var(--fill-1);
+}
+.crm-deal-card p {
+  margin: 9px 0 4px;
+  font-weight: 600;
+}
+/* Who the deal is for, under its name: the company, or the people. */
+.crm-deal-who {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--t3);
+  overflow-wrap: anywhere;
+}
+.crm-deal-card small {
+  font-size: 11px;
+  color: var(--t3);
+  line-height: 1.6;
+  display: block;
+}
+.crm-deal-card select {
+  padding: 6px;
+  font-size: 11px;
+  margin-top: 12px;
+}
+.crm-board-won {
+  border-top: 2px solid var(--green);
+}
+.crm-board-lost,
+.crm-board-parked {
+  opacity: 0.85;
+}
+.crm-record {
+  padding: 6px 3px 18px;
+  color: var(--t1);
+}
+.crm-record-nav {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 15px;
+}
+.crm-record-header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 5px 0 22px;
+}
+.crm-record-header h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.crm-record-header p {
+  color: var(--t3);
+  margin-top: 6px;
+}
+.crm-avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--fill-1);
+  font-size: 19px;
+  font-weight: 550;
+  color: var(--t3);
+}
+.crm-record-status {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--fill-1);
+  margin: 15px 0;
+  color: var(--t3);
+  font-size: 12px;
+  align-items: center;
+}
+.crm-record-actions {
+  margin: 20px 0;
+}
+.crm-summary {
+  margin: 20px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--hub-card);
+}
+.crm-summary p {
+  line-height: 1.75;
+  margin-top: 9px;
+}
+.crm-summary small {
+  color: var(--t3);
+}
+/* A deal's Stage, Value and Next step, side by side. */
+.crm-record-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--fill-1);
+}
+.crm-record-facts small,
+.crm-record-facts label {
+  color: var(--t3);
+  display: block;
+  font-size: 12px;
+}
+.crm-record-facts strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 20px;
+}
+.crm-record-facts p {
+  margin-top: 10px;
+}
+/* An ongoing deal's rates, work to bill and Wave invoices. Each part is a
+   .crm-summary card; these arrange what is inside it. */
+.crm-billing .crm-section-heading {
+  flex-wrap: wrap;
+}
+.crm-billing-note {
+  color: var(--t3);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.crm-billing-total {
+  font-weight: 600;
+}
+.crm-billing-subhead {
+  margin-top: 20px;
+  color: var(--t3);
+  font-size: 12px;
+  font-weight: 650;
+}
+.crm-billing-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.crm-billing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.crm-billing-row:last-child {
+  border-bottom: 0;
+}
+.crm-billing-grow {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.crm-billing-grow small {
+  display: block;
+  margin-top: 2px;
+  color: var(--t3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.crm-billing-date {
+  min-width: 46px;
+  color: var(--t3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.crm-billing-amount {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.crm-billing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.crm-billing-actions a {
+  color: var(--wb-accent);
+  font-size: 14px;
+  font-weight: 500;
+}
+.crm-billing-actions a:hover {
+  text-decoration: underline;
+}
+.crm-billing-done {
+  opacity: 0.75;
+}
+.crm-billing-done small {
+  color: var(--t3);
+  font-size: 11px;
+}
+.crm-billing-form {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+}
+.crm-billing-row > .crm-billing-form {
+  margin-top: 0;
+}
+.crm-billing-form label {
+  flex: 1 1 140px;
+  min-width: 0;
+  color: var(--t3);
+  font-size: 12px;
+}
+.crm-billing-form label input,
+.crm-billing-form label select {
+  display: block;
+}
+.crm-billing-form .crm-billing-wide {
+  flex: 3 1 240px;
+}
+.crm-billing-form [aria-invalid="true"] {
+  border-color: var(--red);
+}
+.crm-billing-year {
+  margin-top: 22px;
+}
+.crm-billing-year h3 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.crm-billing-year h4 {
+  margin-top: 14px;
+  color: var(--t3);
+  font-size: 12px;
+  font-weight: 650;
+}
+.crm-billing-invoice strong {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.crm-billing-out {
+  opacity: 0.6;
+}
+.crm-billing-lines {
+  flex: 1 1 100%;
+  color: var(--t3);
+  font-size: 12px;
+}
+.crm-billing-lines summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.crm-billing-lines ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--line);
+}
+.crm-billing-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+}
+.crm-billing-picks {
+  display: grid;
+  margin: 12px 0;
+}
+.crm-billing-pick {
+  align-items: flex-start;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--t1);
+}
+.crm-billing-pick input {
+  flex: none;
+  margin-top: 3px;
+}
+.crm-billing-pick strong {
+  font-weight: 600;
+}
+.crm-billing-pick small {
+  display: block;
+  color: var(--t3);
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  /* On a phone an invoice reads number, date, status and amount first, then
+     who it went to, then what can be done with it. */
+  .crm-billing-invoice .crm-billing-grow {
+    order: 1;
+    flex-basis: 100%;
+    color: var(--t3);
+  }
+  .crm-billing-invoice > .crm-billing-actions {
+    order: 2;
+    flex-basis: 100%;
+  }
+  .crm-billing-invoice > .crm-billing-lines {
+    order: 3;
+  }
+}
+.crm-related-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.crm-related-row:last-child {
+  border-bottom: 0;
+}
+.crm-related-row small {
+  margin-left: auto;
+  color: var(--t3);
+}
+/* The title and Remove stay together at the end, even when the row wraps. */
+.crm-related-end {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-left: auto;
+}
+.crm-snooze-label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--t3);
+}
+.crm-snooze-label input {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px;
+}
+.crm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 16px 0;
+}
+.crm-form-grid > div:has(textarea) {
+  grid-column: 1/-1;
+}
+.crm-form-grid label,
+.crm-settings-section label {
+  font-size: 12px;
+  color: var(--t3);
+}
+.crm-picker {
+  min-width: 0;
+}
+.crm-company-box {
+  position: relative;
+}
+.crm-company-list {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--hub-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px #0002;
+}
+.crm-company-list [role="option"] {
+  padding: 9px 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.crm-company-list [role="option"] + [role="option"] {
+  border-top: 1px solid var(--line);
+}
+.crm-company-list [aria-selected="true"] {
+  background: var(--fill-1);
+}
+.crm-company-list small {
+  color: var(--t3);
+}
+.crm-company-list .crm-company-add {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--wb-accent);
+}
+.crm-company-add svg {
+  flex-shrink: 0;
+  align-self: center;
+}
+.crm-company-new {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--t3);
+}
+/* A deal's boxes (DealFields): Currency's Other adds a short box for the
+   three letters beside the list, a box Save waits on is outlined, and an
+   ongoing deal says where its rates go in Value's place. */
+.crm-currency {
+  display: flex;
+  gap: 8px;
+}
+.crm-currency input {
+  flex: 0 0 5.5em;
+}
+.crm-form-grid [aria-invalid="true"] {
+  border-color: var(--red);
+}
+.crm-deal-rates {
+  align-self: end;
+  padding: 10px 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--t3);
+}
+.crm-recipient {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  align-items: center;
+}
+.crm-recipient label {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+.crm-recipient select {
+  flex: 1;
+}
+.crm-timeline {
+  margin-top: 25px;
+}
+.crm-timeline-period {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.crm-timeline-period button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--t3);
+  font-size: 13px;
+}
+.crm-timeline-period button[aria-pressed="true"] {
+  background: var(--fill-2);
+  color: var(--t1);
+  font-weight: 650;
+}
+.crm-timeline-description {
+  color: var(--t3);
+  font-size: 12px;
+  margin-top: 8px;
+}
+.crm-timeline-title {
+  flex-wrap: wrap;
+  gap: 5px 15px;
+}
+.crm-timeline-title strong {
+  overflow-wrap: anywhere;
+}
+.crm-timeline > .crm-section-heading {
+  flex-wrap: wrap;
+}
+.crm-timeline > .crm-section-heading select {
+  width: 160px;
+  margin: 0;
+}
+.crm-timeline ol {
+  list-style: none;
+  margin-top: 17px;
+  padding: 0;
+}
+.crm-timeline li {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 17px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.crm-channel {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--t3);
+  border-radius: 6px;
+  padding: 5px 7px;
+  background: var(--fill-2);
+  align-self: start;
+  text-align: center;
+}
+.crm-channel-email {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+}
+.crm-channel-meeting,
+.crm-channel-call {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 8%, transparent);
+}
+.crm-timeline-people {
+  margin: 6px 0;
+  font-size: 12px;
+}
+.crm-source-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  font-size: 13px;
+  max-height: 400px;
+  overflow: auto;
+}
+.crm-timeline li .crm-source-text {
+  color: var(--t3);
+  margin: 9px 0;
+}
+.crm-review-list {
+  padding: 23px;
+  margin-top: 30px;
+}
+.crm-review-item {
+  margin: 20px 0;
+  padding: 18px;
+  background: var(--fill-1);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.crm-review-item h3 {
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.crm-review-item > button {
+  margin: 12px 12px 0 0;
+}
+.crm-review-item .crm-picker {
+  max-width: 480px;
+}
+.crm-settings {
+  max-width: 1000px;
+}
+.crm-settings-section {
+  padding: 25px;
+  margin-bottom: 24px;
+}
+.crm-settings-section > p {
+  color: var(--t3);
+  line-height: 1.7;
+  margin: 12px 0;
+}
+.crm-settings-section > label {
+  display: block;
+  margin: 14px 0;
+}
+.crm-sync-status {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--t3);
+  margin-top: 20px;
+}
+.crm-settings-section .crm-sync-note {
+  margin: 18px 0 0;
+}
+/* Each sync step's last run: label, then what it did. */
+.crm-sync-steps {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 18px;
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.crm-sync-steps > div {
+  display: contents;
+}
+.crm-sync-steps dt {
+  color: var(--t3);
+}
+.crm-sync-steps dd {
+  margin: 0;
+  color: var(--t1);
+}
+.crm-sync-steps [data-trouble] dd {
+  color: var(--amber);
+  font-weight: 550;
+}
+.crm-metrics {
+  display: flex;
+  gap: 40px;
+  padding: 15px 0;
+}
+.crm-metrics strong {
+  display: block;
+  font-size: 25px;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.crm-metrics span {
+  display: block;
+  color: var(--t3);
+  font-size: 11px;
+  margin-top: 6px;
+}
+.crm-preferences > .crm-check {
+  margin: 13px 0;
+}
+.crm-stage-editor {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+.crm-stage-editor input,
+.crm-stage-editor select {
+  min-width: 0;
+  margin-top: 0;
+}
+.crm-stage-editor input:first-child {
+  max-width: 145px;
+}
+.crm-stage-editor select {
+  max-width: 110px;
+}
+.crm-test-results {
+  max-height: 620px;
+  margin: 15px -8px;
+}
+.crm-test-results table {
+  min-width: 830px;
+}
+.crm-test-results th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.crm-test-results td {
+  max-width: 330px;
+  padding: 14px 12px;
+}
+.crm-running {
+  position: sticky;
+  bottom: 15px;
+  padding: 12px 20px;
+  border: 1px solid var(--line-strong);
+  background: var(--hub-card);
+  box-shadow: 0 4px 16px #0002;
+  border-radius: 10px;
+}
+.crm-job,
+.crm-meeting-prep {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.crm-job pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    12px/1.7 var(--font-mono),
+    monospace;
+  background: var(--fill-1);
+  padding: 15px;
+  margin: 12px 0;
+  max-height: 400px;
+  overflow: auto;
+}
+.crm-meeting-prep > small {
+  display: inline-block;
+  color: var(--t3);
+  margin: 0 15px;
+}
+.crm-company-logo {
+  max-height: 60px;
+  max-width: 120px;
+  object-fit: contain;
+  float: right;
+}
+.crm-toast {
+  position: fixed;
+  z-index: 110;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Sized to its words: left: 50% alone would cap it at half the screen, and
+     squeeze a notice into a narrow column on a phone. */
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 13px 18px;
+  color: var(--t1);
+  background: var(--hub-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px #0002;
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+}
+.crm-nav-count {
+  border-radius: 5px;
+  background: var(--wb-accent-12);
+  color: var(--wb-accent);
+  padding: 1px 6px;
+  font-size: 11px;
+  margin-left: auto;
+}
+.crm-overlay-scope {
+  color: var(--t1);
+  font-size: 14px;
+}
+.crm-overlay-scope [role="dialog"] {
+  background: var(--hub-card);
+}
+.crm-overlay-scope .bg-white,
+.crm-workspace .bg-white {
+  background: var(--hub-card);
+}
+.crm-overlay-scope label input,
+.crm-overlay-scope label textarea,
+.crm-overlay-scope label select {
+  display: block;
+}
+.crm-overlay-scope label input[type="checkbox"] {
+  display: inline-block;
+  margin-right: 8px;
+}
+.crm-expanded {
+  padding: 0 !important;
+}
+.crm-expanded > [role="dialog"] {
+  max-width: none !important;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+}
+.crm-expanded .crm-record {
+  max-width: 1120px;
+  margin: auto;
+}
+.crm-expanded .crm-record-nav {
+  max-width: 1120px;
+  margin: 0 auto 20px;
+}
+@media (max-width: 900px) {
+  .crm-content {
+    padding: 25px 18px 50px;
+  }
+  .crm-tabs {
+    padding: 8px 12px 0;
+    gap: 0;
+  }
+  .crm-tabs button {
+    padding: 12px 11px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .crm-tabs-title {
+    margin-right: 12px;
+    font-size: 18px;
+    padding-bottom: 6px;
+  }
+  .crm-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .crm-table {
+    min-width: 670px;
+  }
+  .crm-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .crm-record-facts {
+    grid-template-columns: 1fr;
+  }
+  .crm-settings-section {
+    padding: 19px;
+  }
+  .crm-metrics {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .crm-stage-editor {
+    flex-wrap: wrap;
+  }
+  .crm-stage-editor input {
+    flex: 1;
+  }
+  .crm-overlay-scope:not(:has(.crm-overlay-scope)) > [role="dialog"] {
+    border-radius: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .crm-record-header h1 {
+    font-size: 25px;
+  }
+}
+
+.thread-stack-row {
+  position: relative;
+}
+.thread-stack-crm-sender {
+  position: absolute;
+  left: 50px;
+  top: 8px;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.thread-stack-crm-sender .crm-record-link {
+  color: var(--t1);
+  font: inherit;
+}
+.thread-stack-message.expanded .thread-stack-crm-sender {
+  top: 12px;
+}
+@media (max-width: 640px) {
+  .crm-overlay-scope > [role="dialog"] {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .thread-stack-crm-sender {
+    top: 12px;
+  }
+  .thread-stack-message.expanded .thread-stack-crm-sender {
+    top: 16px;
+  }
+}
+
+/* Add to pipeline on an open email: the button sits before the star, with
+   Move after it once the email is on a deal, and each person's address reads
+   quieter than their name. Move shares the email-pipeline class, so its
+   spacing here, the toolbar rules below and the phone bar's are the same. */
+.rf-right .email-pipeline {
+  margin-right: 6px;
+}
+.crm-check small {
+  font-size: 12px;
+  color: var(--t3);
+}
+/* Someone new: their name in a small box, to fix before saving, then their
+   address, which goes under the box when the line runs out. */
+.crm-new-person {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.crm-check input.crm-person-name {
+  flex: 0 1 220px;
+  width: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--hub-canvas);
+  color: var(--t1);
+  font-size: 13px;
+  outline: none;
+}
+.crm-check input.crm-person-name:focus {
+  border-color: var(--wb-accent);
+}
+/* The deals it offers can run to two lines, on a phone most of all: each
+   radio keeps its size and sits by the first line, as Spam's choices do. */
+.crm-deal-choices .crm-check {
+  align-items: flex-start;
+}
+.crm-deal-choices .crm-check input {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+/* Spam's choices: a line each, the whole line a tap target. */
+.crm-spam-choices {
+  display: grid;
+  gap: 6px;
+}
+.crm-spam-choices .crm-check {
+  align-items: flex-start;
+  min-height: 32px;
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.crm-spam-choices .crm-check input {
+  margin-top: 3px;
+}
+/* Its last tick asks something else (move this email and block them), so a
+   thin rule sets it apart from who and which domains. */
+.crm-spam-choices .crm-spam-block {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.crm-spam-choices .crm-muted {
+  margin-top: 6px;
+}
+/* Settings' Skipped as sales pitches: who and what on the left, Track on
+   the right, one row per email. */
+.crm-pitch-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.crm-pitch-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.crm-pitch-list li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.crm-pitch-list li p + p {
+  color: var(--t2);
+  font-size: 13px;
+}
+/* Track keeps its size however long the address or subject beside it. */
+.crm-pitch-list li > button {
+  flex: none;
+}
+/* On a phone the middle dot goes to the next line with the address it
+   introduces, and the date stays in one piece. The address itself still
+   wraps, at the places SyncSettings marks (after "@", before each "."). */
+.crm-pitch-address,
+.crm-pitch-when {
+  white-space: nowrap;
+}
+.crm-pitch-address > span {
+  white-space: normal;
+}
+/* In the toolbar (a conversation of several emails, or a phone), it keeps to
+   its icon until the window has room for the words; the tooltip says them. */
+@media (max-width: 1200px) {
+  .motion-app .read-toolbar .rt-ico.email-pipeline {
+    padding: 0;
+    width: 32px;
+    justify-content: center;
+  }
+  .motion-app .read-toolbar .rt-ico.email-pipeline span {
+    display: none;
+  }
+}
+/* On a deal already, the icon says so in the accent colour: where the button
+   shows only its icon, that is how it tells. A check that failed shows its
+   try-again icon in red, for the same reason. */
+.motion-app .email-pipeline.is-on svg {
+  color: var(--wb-accent);
+}
+.motion-app .email-pipeline.is-failed svg {
+  color: var(--red);
+}
+/* Map */
+/* The drawing scrolls inside its own box, so the page never scrolls sideways,
+   and a tall map doesn't push the picked person's panel off the screen. */
+.crm-map-scroll {
+  overflow: auto;
+  max-height: min(70vh, 640px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--hub-card);
+}
+.crm-map-scroll > svg {
+  display: block;
+}
+.crm-map-line {
+  fill: none;
+}
+.crm-map-line-made {
+  stroke: var(--t1);
+  stroke-width: 1.6px;
+}
+.crm-map-line-intro {
+  stroke: var(--t4);
+  stroke-width: 1.2px;
+  stroke-dasharray: 4 4;
+}
+.crm-map-line-knows {
+  stroke: var(--t4);
+  stroke-width: 1.2px;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+.crm-map-line-you {
+  stroke: var(--line-strong);
+  stroke-width: 1.2px;
+}
+.crm-map-you rect {
+  fill: var(--hub-primary-fill);
+}
+.crm-map-you text {
+  fill: var(--hub-primary-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.crm-map-node {
+  cursor: pointer;
+  outline: none;
+}
+.crm-map-box {
+  fill: var(--hub-card);
+  stroke: var(--line-strong);
+  stroke-width: 1px;
+}
+.crm-map-node:hover .crm-map-box {
+  fill: var(--fill-2);
+}
+.crm-map-node[aria-pressed="true"] .crm-map-box {
+  stroke: var(--t1);
+  stroke-width: 1.6px;
+}
+.crm-map-node:focus-visible .crm-map-box {
+  stroke: var(--t2);
+  stroke-width: 2px;
+}
+/* Selected while focused: heavier ink, so Enter and Space show a change. */
+.crm-map-node[aria-pressed="true"]:focus-visible .crm-map-box {
+  stroke: var(--t1);
+  stroke-width: 2.4px;
+}
+.crm-map-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.crm-map-name,
+.crm-map-company {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crm-map-name {
+  color: var(--t1);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+}
+.crm-map-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.crm-map-company {
+  flex: 1;
+  min-width: 0;
+  color: var(--t3);
+  font-size: 11px;
+  line-height: 16px;
+}
+.crm-map-pill {
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 550;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crm-map-pill-red {
+  background: var(--wb-accent-12);
+  color: var(--wb-accent-82);
+}
+.crm-map-pill-amber {
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+  color: var(--amber);
+}
+.crm-map-pill-blue {
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  color: var(--blue);
+}
+.crm-map-pill-green {
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  color: var(--green);
+}
+.crm-map-pill-neutral {
+  background: var(--fill-2);
+  color: var(--t3);
+}
+.crm-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 10px;
+  color: var(--t3);
+  font-size: 12px;
+}
+.crm-map-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Before Start: what reading the email does, a name box, the sample and
+   Start. While reading: one quiet line. */
+.crm-map-start {
+  margin: 0 0 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--hub-card);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 20px;
+}
+.crm-map-start-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.crm-map-start-line .crm-map-start-name {
+  flex: 1 1 200px;
+  width: auto;
+  min-width: 0;
+  margin-top: 0;
+}
+.crm-map-start-note,
+.crm-map-reading {
+  margin: 10px 0 0;
+  color: var(--t3);
+  font-size: 13px;
+}
+.crm-map-reading {
+  margin: 0 0 14px;
+}
+/* Stop, at the end of the quiet line: a link in its own muted ink. */
+.crm-map-stop {
+  color: var(--t2);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.crm-map-stop:hover {
+  color: var(--t1);
+  text-decoration-color: var(--t1);
+}
+.crm-map-sample {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.crm-map-sample li {
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+.crm-map-sample li + li {
+  border-top: 1px solid var(--line);
+}
+.crm-map-sample .crm-map-sample-quiet {
+  color: var(--t3);
+}
+/* The Add line: Who, what happened, Whom, a note for knows, and Add, on one
+   line that wraps on a narrow screen. */
+.crm-map-add {
+  margin: 0 0 14px;
+}
+.crm-map-add-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.crm-map-add-line label {
+  font-size: 12px;
+  color: var(--t3);
+}
+.crm-map-add-person {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+.crm-map-add-line .crm-map-add-verb {
+  width: auto;
+  max-width: 100%;
+}
+.crm-map-add-line .crm-map-add-note {
+  flex: 1 1 200px;
+  width: auto;
+  min-width: 0;
+}
+/* The panel under the drawing for the person picked on it. */
+.crm-map-panel {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--hub-card);
+}
+.crm-map-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.crm-map-panel-head h2 {
+  color: var(--t1);
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.crm-map-panel-head p {
+  margin-top: 2px;
+  color: var(--t3);
+  font-size: 13px;
+}
+.crm-map-close {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--t3);
+}
+.crm-map-close:hover {
+  background: var(--fill-2);
+  color: var(--t1);
+}
+.crm-map-intros,
+.crm-map-knows {
+  margin-top: 12px;
+}
+.crm-map-intro + .crm-map-intro,
+.crm-map-knows li + li {
+  border-top: 1px solid var(--line);
+}
+.crm-map-intro {
+  padding: 10px 0;
+}
+.crm-map-sentence {
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 20px;
+}
+.crm-map-found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  color: var(--t3);
+  font-size: 12px;
+}
+.crm-map-controls,
+.crm-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.crm-map-stage,
+.crm-map-date input {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--hub-card);
+  color: var(--t1);
+  font-size: 13px;
+}
+.crm-map-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--t3);
+  font-size: 12px;
+}
+.crm-map-group {
+  margin-top: 12px;
+}
+.crm-map-group h3 {
+  color: var(--t3);
+  font-size: 12px;
+  font-weight: 550;
+}
+.crm-map-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+}
+.crm-map-name-link {
+  color: var(--t1);
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.crm-map-name-link:hover {
+  text-decoration-color: var(--t1);
+}
+.crm-map-knows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--t1);
+  font-size: 14px;
+}
+.crm-map-knows li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.crm-map-actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.crm-map-merge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+.crm-map-merge > .crm-picker {
+  flex: 1 1 220px;
+}
+.crm-map-merge label {
+  font-size: 12px;
+  color: var(--t3);
+}
+/* A change is on its way: the panel's other changes wait for it. */
+.crm-map-panel [aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.crm-map-hint {
+  flex-basis: 100%;
+  color: var(--t3);
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .crm-map-scroll {
+    padding: 8px;
+  }
+  .crm-map-legend {
+    gap: 4px 14px;
+    margin-top: 8px;
+  }
+  .crm-map-panel {
+    padding: 14px;
+  }
+}

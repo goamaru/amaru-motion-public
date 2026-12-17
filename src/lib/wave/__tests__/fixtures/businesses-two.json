@@ -1,0 +1,11 @@
+{
+  "data": {
+    "businesses": {
+      "pageInfo": { "currentPage": 1, "totalPages": 1 },
+      "edges": [
+        { "node": { "id": "biz-amaru", "name": "Amaru" } },
+        { "node": { "id": "biz-side", "name": "Side Project LLC" } }
+      ]
+    }
+  }
+}

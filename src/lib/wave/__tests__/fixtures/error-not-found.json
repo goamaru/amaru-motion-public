@@ -1,0 +1,10 @@
+{
+  "data": { "business": null },
+  "errors": [
+    {
+      "message": "Customer not found.",
+      "path": ["business", "invoices"],
+      "extensions": { "code": "NOT_FOUND" }
+    }
+  ]
+}

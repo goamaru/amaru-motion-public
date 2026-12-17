@@ -1,0 +1,57 @@
+{
+  "data": {
+    "business": {
+      "invoices": {
+        "pageInfo": { "currentPage": 1, "totalPages": 2 },
+        "edges": [
+          {
+            "node": {
+              "id": "inv-1001",
+              "invoiceNumber": "1001",
+              "invoiceDate": "2026-09-30",
+              "dueDate": "2026-10-30",
+              "status": "SENT",
+              "total": { "minorUnitValue": "1999" },
+              "amountPaid": { "minorUnitValue": "0" },
+              "amountDue": { "minorUnitValue": "1999" },
+              "currency": { "code": "USD" },
+              "viewUrl": "https://example.test/invoices/inv-1001/view",
+              "modifiedAt": "2026-10-02T14:03:00Z",
+              "customer": { "id": "cust-crestmoor", "name": "Crestmoor Medical School" },
+              "items": [
+                {
+                  "description": "Career coaching workbook",
+                  "quantity": "1",
+                  "total": { "minorUnitValue": "1999" }
+                }
+              ]
+            }
+          },
+          {
+            "node": {
+              "id": "inv-1002",
+              "invoiceNumber": "1002",
+              "invoiceDate": "2026-08-31",
+              "dueDate": "2026-09-30",
+              "status": "PARTIAL",
+              "total": { "minorUnitValue": 45000 },
+              "amountPaid": { "minorUnitValue": "15000" },
+              "amountDue": { "minorUnitValue": "30000" },
+              "currency": { "code": "USD" },
+              "viewUrl": "https://example.test/invoices/inv-1002/view",
+              "modifiedAt": "2026-09-12T09:30:00Z",
+              "customer": { "id": "cust-crestmoor", "name": "Crestmoor Medical School" },
+              "items": [
+                {
+                  "description": "Career coaching, 3 hours",
+                  "quantity": 3,
+                  "total": { "minorUnitValue": "45000" }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

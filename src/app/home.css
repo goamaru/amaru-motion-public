@@ -1,0 +1,385 @@
+/* Home: the Your day heading, the KITT box, today's schedule (and the meeting notes Prepare opens
+   under it), then Needs your attention beside the side column. Sizes and spacing follow
+   docs/mockups/crm-redesign-2026-10/motion-home.html; colours are motion-hub.css tokens, so light
+   and dark (.dark) both hold. Every rule sits under .motion-home, or under .motion-home-box for the
+   boxes Home opens over itself, which render in a portal outside it. */
+
+/* The page scrolls inside BriefingView's `flex h-full flex-col` wrapper (workbench-shell.tsx): `flex: 1 1 auto` is live only
+   because that wrapper is a flex parent with a definite height. Without it this stops scrolling and clips; use
+   `position: absolute; inset: 0` then. */
+.motion-home { flex: 1 1 auto; min-width: 0; min-height: 0; overflow-y: auto; color: var(--t1); }
+/* 6px each side keeps focus rings on edge controls clear of the scroller's clip. */
+.motion-home .home-col { max-width: 1180px; margin: 0 auto; padding: 4px 6px 32px; }
+.motion-home button { cursor: pointer; }
+/* Rings are the quiet ink, not red: red is only punctuation here, and a red ring reads as an error. The app rings every
+   button and link red (.motion-app button:focus-visible in motion-hub.css, which loads later and so wins a tie).
+   `details > summary` is one type heavier than `summary`, and :is() weighs as its heaviest selector, so this ring
+   outweighs the red one on Home's buttons and links, and still gives way to the one-class rings below, such as the
+   schedule card's. */
+.motion-home :is(button, a, details > summary):focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; }
+
+/* Your day */
+.motion-home .home-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
+.motion-home .home-head > div { min-width: 0; }
+.motion-home .home-date { margin: 0 0 10px; font-size: 11px; letter-spacing: .035em; color: var(--t3); }
+.motion-home .home-head h1 { margin: 0 0 9px; font-size: 30px; font-weight: 650; line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; }
+.motion-home .home-period { color: var(--wb-accent); }
+.motion-home .home-sub { margin: 0; font-size: 13px; line-height: 1.65; color: var(--t3); }
+.motion-home .home-day-plan { margin-bottom: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--hub-card); }
+.motion-home .home-day-plan > .home-card { margin: 0; border: 0; border-radius: 20px; box-shadow: none; }
+.motion-home .home-day-plan > .home-refresh { padding: 14px 20px 0; }
+.motion-home .home-day-plan > .home-loading { padding: 18px; }
+.motion-home .home-day-plan > .home-project-step { margin: 0; border-width: 1px 0 0; border-radius: 0 0 19px 19px; padding: 18px 23px; }
+.motion-home .home-projects { margin: 0 0 30px; }
+/* .home-more, a group's Show more, is a .home-link in the cards' list. */
+.motion-home :is(.home-link, .home-more) { display: flex; align-items: center; gap: 6px; min-height: 36px; font-size: 11px; color: var(--t3); white-space: nowrap; }
+.motion-home :is(.home-link, .home-more):hover { color: var(--t1); }
+
+/* KITT */
+.motion-home .kitt-entry { min-width: 0; margin-bottom: 28px; }
+.motion-home .kitt-entry-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+/* KITT's orb keeps its red: it is KITT's mark, not a control. */
+.motion-home .kitt-orb-mini {
+  flex-shrink: 0; width: 15px; height: 15px; border-radius: 50%;
+  background: radial-gradient(circle at 33% 27%, color-mix(in srgb, var(--wb-accent) 35%, white) 0, var(--wb-accent) 40%, color-mix(in srgb, var(--wb-accent) 62%, black) 76%);
+  box-shadow: 0 0 0 3px var(--wb-accent-12);
+}
+.motion-home .kitt-entry-head strong { font-size: 11px; letter-spacing: .045em; }
+.motion-home .kitt-entry-prompt { font-size: 11px; color: var(--t3); }
+.motion-home .kitt-entry-head button { display: flex; align-items: center; gap: 5px; min-height: 28px; margin-left: auto; font-size: 11px; color: var(--t3); }
+.motion-home .kitt-entry-head button:hover { color: var(--t1); }
+.motion-home .kitt-input-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; background: var(--hub-card); border: 1px solid var(--line-strong); border-radius: 11px; box-shadow: var(--hub-shadow); }
+.motion-home .kitt-input-row:focus-within { border-color: var(--t3); box-shadow: 0 0 0 3px var(--fill-1); }
+.motion-home .kitt-input-row input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: var(--t1); font: inherit; font-size: 13px; line-height: 24px; }
+.motion-home .kitt-input-row input::placeholder { color: var(--t3); }
+.motion-home .kitt-ask { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 12px; border: 1px solid var(--t1); border-radius: 10px; background: var(--t1); color: var(--hub-canvas); font-size: 12px; font-weight: 550; white-space: nowrap; }
+.motion-home .kitt-ask:hover { opacity: .88; }
+.motion-home .kitt-entry-hint { margin: 9px 1px 0; font-size: 10.5px; line-height: 1.7; color: var(--t3); }
+
+/* Cards, notices and quiet buttons shared by the schedule and the page's own failure box */
+.motion-home .home-card { margin-bottom: 23px; overflow: hidden; background: var(--hub-card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--hub-shadow); }
+.motion-home .home-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 18px 23px; }
+.motion-home .home-notice p { margin: 0; font-size: 13px; color: var(--t2); }
+.motion-home .home-btn { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--hub-card); color: var(--t1); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.motion-home .home-btn:hover { background: var(--hub-hover); }
+/* A line of quiet text with Try again beside it: a refresh that failed, or the lists under the cards that couldn't load. */
+.motion-home :is(.home-refresh, .attention-note) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 0 0 12px; font-size: 12px; line-height: 1.6; color: var(--t3); }
+.motion-home :is(.home-refresh, .attention-note) button { min-height: 28px; font-size: 12px; color: var(--t1); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Today's schedule: the meeting on now or next, and up to two after it */
+.motion-home .day-overview { display: grid; }
+.motion-home .day-overview.has-later { grid-template-columns: minmax(0, 1fr) 300px; }
+.motion-home .day-next { display: flex; align-items: center; gap: 23px; width: 100%; min-width: 0; padding: 20px 23px; text-align: left; }
+.motion-home .day-next:hover { background: var(--hub-hover); }
+/* The card clips its edges, so this ring sits inside, rounded like the card. */
+.motion-home .day-next:focus-visible { outline: 2px solid var(--t2); outline-offset: -3px; border-radius: 11px; }
+.motion-home .day-time { font-size: 30px; font-weight: 600; letter-spacing: -.045em; white-space: nowrap; }
+.motion-home .day-time small { font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--t3); }
+.motion-home .day-next-info { flex: 1; min-width: 0; }
+.motion-home .day-kicker { display: block; margin: 0 0 5px; font-size: 10px; color: var(--green); }
+.motion-home .day-next-info strong { display: block; margin-bottom: 3px; font-size: 15px; font-weight: 550; overflow-wrap: anywhere; }
+/* Inline-block, so a wrapped attendee line is spaced at its own 1.7: inline, every line took the button's 24px. */
+.motion-home .day-next-info small { display: inline-block; font-size: 11px; line-height: 1.7; color: var(--t3); overflow-wrap: anywhere; }
+/* "30 minutes" stays whole: a wrapped line breaks before the number, never between it and the word. */
+.motion-home .day-duration { white-space: nowrap; }
+.motion-home .day-prepare { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--t2); white-space: nowrap; }
+.motion-home .day-later-list { display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+.motion-home .day-later { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 20px; }
+.motion-home .day-later + .day-later { border-top: 1px solid var(--line); }
+.motion-home .day-later > span { font-size: 10px; color: var(--t3); }
+.motion-home .day-later strong { font-size: 12px; font-weight: 550; overflow-wrap: anywhere; }
+.motion-home .day-later small { font-size: 10.5px; color: var(--t3); }
+
+/* Meeting notes: what Prepare opens under the schedule. A .home-card, tucked up toward the strip it comes from. */
+.motion-home .prep-panel { margin-top: -11px; padding: 18px 23px 20px; }
+.motion-home .prep-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.motion-home .prep-head h2 { min-width: 0; margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; overflow-wrap: anywhere; }
+/* Focus lands on the title when the panel opens, and a heading is not a button, link or summary. */
+.motion-home .prep-head h2:focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; border-radius: 4px; }
+.motion-home .prep-close { display: grid; flex-shrink: 0; place-items: center; width: 32px; height: 32px; margin: -5px -7px 0 0; border-radius: 8px; color: var(--t3); }
+.motion-home .prep-close:hover { background: var(--hub-hover); color: var(--t1); }
+.motion-home :is(.prep-line, .prep-summary) { margin: 0; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.motion-home .prep-line { color: var(--t3); }
+/* The notes arrive with their own line breaks and bullets. */
+.motion-home .prep-summary { max-width: 75ch; color: var(--t2); white-space: pre-wrap; }
+.motion-home .prep-state { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.motion-home .prep-state p { margin: 0; font-size: 13px; color: var(--t2); }
+.motion-home .prep-state .home-btn { gap: 7px; }
+
+/* Needs your attention, with the side column beside it from 900px */
+.motion-home .home-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.motion-home :is(.home-main, .home-side) { min-width: 0; }
+.motion-home .home-section-title { display: flex; align-items: center; gap: 9px; margin: 0 0 13px; font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
+/* Focus lands on Needs your attention when its last card is marked done; a heading isn't a button, link or summary. */
+.motion-home .home-section-title:focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; border-radius: 4px; }
+
+/* Needs your attention: one card of rows. Each row is what it is and when, a title, why, and what to do. */
+/* On a narrow phone the two links drop under the heading rather than squeeze it. */
+.motion-home .home-section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 13px; }
+.motion-home .home-section-head .home-section-title { margin: 0; }
+.motion-home .home-section-links { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.motion-home .home-section-head .home-link { gap: 5px; min-height: 28px; }
+.motion-home .home-count { display: inline-grid; place-items: center; min-width: 20px; height: 19px; padding: 0 7px; border-radius: 6px; background: var(--fill-2); color: var(--t3); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.motion-home .attention-list { overflow: hidden; background: var(--hub-card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--hub-shadow); }
+.motion-home .attention-list > * + * { border-top: 1px solid var(--line); }
+.motion-home .attention-row { padding: 14px 20px; }
+.motion-home .attention-type { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 10.5px; color: var(--t3); }
+.motion-home .attention-type svg { flex-shrink: 0; }
+.motion-home .attention-label { min-width: 0; overflow-wrap: anywhere; }
+/* The chip's tones are all amber or grey, never red: overdue is the stronger wash. Plain amber text is under 4.5:1 on the washes in light mode, so the text is mixed toward the ink. */
+.motion-home .home-due { flex-shrink: 0; margin-left: auto; padding: 2px 7px; border-radius: 5px; background: color-mix(in srgb, var(--amber) 12%, transparent); color: color-mix(in srgb, var(--amber) 80%, var(--t1)); font-size: 10.5px; white-space: nowrap; }
+.motion-home .home-due[data-tone="urgent"] { background: color-mix(in srgb, var(--amber) 20%, transparent); font-weight: 600; }
+.motion-home .home-due[data-tone="neutral"] { background: var(--fill-2); color: var(--t3); }
+.motion-home .attention-row h3 { margin: 0 0 3px; font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.motion-home :is(.home-reason, .home-why) { margin: 0; font-size: 12px; line-height: 1.7; color: var(--t3); overflow-wrap: anywhere; }
+/* Why the card is here: under the email's summary, or straight under the title when it has none. */
+.motion-home .home-why { margin-top: 4px; }
+/* The newest email's words (Today's .crm-card-words in crm.css), a step smaller to sit with Home's text. A click opens
+   the whole conversation (.crm-email-thread) in their place. */
+.motion-home .home-words { padding: 10px 13px; font-size: 13px; line-height: 1.6; }
+.motion-home .attention-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 9px; }
+.motion-home .attention-bottom .home-btn { gap: 7px; padding-inline: 12px; }
+/* The filled button, for replies and holds; tasks and follow-ups keep the plain bordered .home-btn. */
+.motion-home .home-btn-primary { border-color: var(--t1); background: var(--t1); color: var(--hub-canvas); font-weight: 550; }
+.motion-home .home-btn-primary:hover { background: var(--t1); opacity: .88; }
+/* Mark done beside Open task: no border or fill, so Open task stays the one to look at. It reads the same while it saves, when it is aria-disabled (not disabled, which would take it out of the tab order). */
+.motion-home .home-btn-quiet { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: 10px; color: var(--t3); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.motion-home .home-btn-quiet:hover:not([aria-disabled="true"]) { background: var(--hub-hover); color: var(--t1); }
+.motion-home .home-btn-quiet[aria-disabled="true"] { cursor: default; }
+.motion-home .home-btn-quiet svg { flex-shrink: 0; }
+/* Why Mark done failed, under the card's buttons; also why a reply couldn't be taken back. */
+/* The CRM card's buttons on a card (D37). Snooze ends the card's own row, at the right even on a line of its own
+   (a phone), sized and toned as Home's quiet buttons are. The second row is the CRM card's (.crm-card-row2 in crm.css draws its hairline and lays it out, on phones too);
+   the person's link ends it, beside Gmail's Move and Delete when the card has them. */
+.motion-home .attention-bottom .crm-btn-quiet { height: 34px; margin-left: auto; font-size: 11.5px; font-weight: 500; color: var(--t3); }
+.motion-home .attention-bottom .crm-btn-quiet:hover { color: var(--t1); }
+/* Spam stays beside the ways to close it when Gmail's buttons and the person wrap under them. */
+.motion-home .attention-resolve { justify-content: flex-start; margin-top: 9px; padding-top: 7px; }
+.motion-home .attention-resolve .crm-btn-quiet { font-weight: 500; }
+.motion-home .attention-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 8px; margin-left: auto; }
+.motion-home .attention-end .crm-card-mail { margin-left: 0; padding-left: 6px; border-left: 1px solid var(--line); }
+.motion-home .attention-end .home-source-link { margin-left: 0; }
+.motion-home .home-fail { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--t2); overflow-wrap: anywhere; }
+/* Reply on a card with an email opens Today's reply box (.crm-today-reply in crm.css) under the card's buttons. It lines
+   up with the card's text, as crm.css means it to: the app's .read-reply padding (motion-hub.css) loads later and wins
+   there. The box holds focus while its email loads, and its edge while you type is ink, as the KITT box's is: not red.
+   Its notices (a draft already in Email, Try again) take its text size: the CRM's 14px, as on Today, not the page's 16px. */
+.motion-home .crm-today-reply { font-size: 14px; }
+.motion-home .crm-today-reply .read-reply { padding: 0; }
+.motion-home .crm-today-reply:focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; border-radius: 12px; }
+.motion-home .crm-today-reply .read-reply-card:focus-within { border-color: var(--t3); }
+/* Once sent, the line that says the reply waits in Outbox, with Undo, sits where the box was, and says why if Outbox
+   couldn't send it. Focus comes to it when Send takes the box away. */
+.motion-home .home-outbox { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--t2); overflow-wrap: anywhere; }
+.motion-home .home-outbox svg { flex-shrink: 0; color: var(--t3); }
+.motion-home .home-outbox:focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; border-radius: 4px; }
+.motion-home .home-outbox .crm-ink-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 12px; }
+.motion-home .home-outbox .crm-ink-link[aria-disabled="true"] { opacity: .6; cursor: default; }
+.motion-home .home-source-link { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; margin-left: auto; font-size: 11px; color: var(--t3); text-align: right; overflow-wrap: anywhere; }
+.motion-home .home-source-link:hover { color: var(--t1); text-decoration: underline; text-underline-offset: 3px; }
+.motion-home .home-source-link svg { flex-shrink: 0; }
+/* The foot of a group of cards: Show more, or Show fewer, in line with the cards' text. The padding keeps the focus ring clear of the list's clip. */
+.motion-home .attention-more { padding: 6px 20px; }
+.motion-home .home-more svg { flex-shrink: 0; transition: transform .15s; }
+.motion-home .home-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.motion-home .attention-list + .attention-note { margin-top: 12px; }
+.motion-home .home-empty { display: flex; align-items: flex-start; gap: 12px; padding: 28px 20px; font-size: 13px; }
+.motion-home .home-empty svg { flex-shrink: 0; color: var(--green); }
+.motion-home .home-empty strong { font-weight: 600; }
+.motion-home .home-empty p { margin: 3px 0 0; font-size: 12px; color: var(--t3); }
+
+/* The side column: Saved drafts, Waiting and later, and the CRM links. From the mockup's .home-support. */
+.motion-home .home-side .home-section-title { font-size: 14px; }
+.motion-home .saved-draft-note { margin: -5px 0 12px; font-size: 11px; line-height: 1.7; color: var(--t3); }
+.motion-home .home-drafts { margin-bottom: 20px; }
+.motion-home .home-drafts-state { margin: 0; font-size: 12px; line-height: 1.7; color: var(--t3); }
+/* The link row is 36px tall; the negative margin keeps the gap under its text near the one above it. */
+.motion-home .home-drafts-more { display: flex; justify-content: flex-end; margin: 2px 0 -10px; }
+.motion-home .continue-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.motion-home .continue-card { position: relative; width: 100%; min-width: 0; min-height: 95px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--hub-card); text-align: left; transition: background .15s; }
+.motion-home .continue-card:hover { background: var(--hub-hover); }
+/* The icon stays with the first line when a long address wraps. */
+.motion-home .continue-type { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 9px; font-size: 10px; color: var(--t3); }
+.motion-home .continue-type svg { flex-shrink: 0; margin-top: 1.5px; }
+.motion-home .continue-type span { min-width: 0; overflow-wrap: anywhere; }
+.motion-home .continue-card strong { display: block; margin: 0 18px 3px 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.motion-home .continue-card small { display: block; font-size: 11px; line-height: 1.65; color: var(--t3); }
+/* Centred on the card, whatever height a long subject gives it. */
+.motion-home .continue-card > svg { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); color: var(--t3); }
+.motion-home .home-later { padding: 0 2px; border-block: 1px solid var(--line); }
+.motion-home .home-later > summary { display: flex; align-items: center; gap: 9px; min-height: 52px; font-size: 13px; font-weight: 550; list-style: none; cursor: pointer; }
+.motion-home .home-later > summary::-webkit-details-marker { display: none; }
+.motion-home .home-later > summary > svg { flex-shrink: 0; color: var(--t3); transition: transform .15s; }
+.motion-home .home-later[open] > summary > svg { transform: rotate(90deg); }
+.motion-home .home-later .home-count { min-width: 22px; height: 20px; font-size: 12px; }
+.motion-home .home-later > summary small { margin-left: auto; font-size: 11px; font-weight: 400; color: var(--t3); }
+.motion-home .home-later-body { padding-bottom: 14px; }
+/* A row is its title with the day beneath it; on phones the day moves to the right of it. */
+.motion-home .home-later-row { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; width: 100%; padding: 11px 10px; border-top: 1px solid var(--line); text-align: left; }
+.motion-home .home-later-row:hover { background: var(--hub-hover); }
+.motion-home .home-later-title { font-size: 12px; font-weight: 550; overflow-wrap: anywhere; }
+.motion-home .home-later-when { font-size: 11px; color: var(--t3); }
+.motion-home .home-crm-link { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 13px 2px; font-size: 11.5px; color: var(--t3); }
+.motion-home .home-crm-link button { display: flex; align-items: center; gap: 5px; min-height: 32px; font-size: 12px; color: var(--t1); }
+.motion-home .home-crm-link button:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* The older reminders: their count, the age that makes them older beneath it, then the way in. */
+.motion-home .home-crm-link + .home-crm-link { border-top: 1px solid var(--line); }
+.motion-home .home-crm-link > div { min-width: 0; }
+.motion-home .home-crm-link small { display: block; margin-top: 2px; font-size: 10.5px; }
+.motion-home .home-review-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 2px; font-size: 10.5px; color: var(--t3); text-align: left; }
+.motion-home .home-review-link > span { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.motion-home .home-review-link:hover { color: var(--t1); }
+.motion-home .home-crm-link + .home-review-link { border-top: 1px solid var(--line); }
+
+/* The boxes Home opens over itself: a hold's (hold-box.tsx) and the task box's small one (task-box.tsx). They render in a
+   portal outside .motion-home and .motion-app, so the Home rules they need are repeated here: Home's card colour, its
+   pointer and quiet rings, and Inter for the text that reads --font-body, as .motion-app sets it for the Holds screen. */
+/* A long word, such as an address, breaks rather than pushing the box wider than the screen. */
+.motion-home-box { --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif; background: var(--hub-card); color: var(--t1); overflow-wrap: anywhere; }
+.motion-home-box button { cursor: pointer; }
+.motion-home-box :is(button, a, summary):focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; }
+/* The close button takes that ring like every other control in the box, not a red one of its own inside it. */
+.motion-home-box [data-slot="dialog-close"]:focus-visible { border-color: transparent; box-shadow: none; }
+/* Room for the close button at the box's top right, so a long name wraps before it. */
+.motion-home-box [data-slot="dialog-header"] { padding-right: 28px; }
+.motion-home-box [data-slot="dialog-title"] { font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; overflow-wrap: anywhere; }
+/* Focus lands on the title as the box opens, and a heading is not a button, link or summary. */
+.motion-home-box [data-slot="dialog-title"]:focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; border-radius: 4px; }
+.motion-home-box [data-slot="dialog-description"] { font-size: 12px; line-height: 1.6; color: var(--t3); }
+/* Home's quiet button, as .motion-home .home-btn draws it: a small box's one button. On phones the footer stretches it
+   across the box, so its word sits in the middle. */
+.motion-home-box .home-btn { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--hub-card); color: var(--t1); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.motion-home-box .home-btn:hover { background: var(--hub-hover); }
+/* The Holds screen's picker. The box is its card, so it sits flush: no indent, border or tint of its own. */
+.motion-home-box .hold-confirm-picker { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+/* Confirm is filled, as on the Holds screen (motion-hub.css), whose rule doesn't reach the portal. */
+.motion-home-box .hold-form-submit { border-color: var(--wb-accent); border-radius: 12px; background: var(--wb-accent); color: var(--primary-foreground); font-weight: 600; }
+.motion-home-box .hold-form-submit:hover { background: var(--wb-accent); opacity: .88; }
+/* Who Confirm invites, set apart from the hold's details above it as the picker's other parts are, so it doesn't read as
+   the last of them. */
+.motion-home-box .email-workflow-help { margin: 13px 0 0; }
+/* The two buttons share a row while it is wide enough, and the second wraps whole when it isn't. */
+.motion-home-box .hold-confirm-actions { flex-wrap: wrap; }
+.motion-home-box .hold-confirm-actions button { white-space: nowrap; }
+/* Why Confirm or Release didn't work, or that one is still out after a minute, under the picker's buttons. */
+.motion-home-box :is(.home-fail, .home-wait) { margin: -6px 0 0; font-size: 12px; line-height: 1.6; color: var(--t2); overflow-wrap: anywhere; }
+
+/* Loading */
+.motion-home .home-skel-date { width: 150px; height: 12px; margin: 2px 0 12px; }
+.motion-home .home-skel-sub { width: 220px; max-width: 100%; height: 13px; margin: 4px 0; }
+.motion-home .home-skel-strip { height: 104px; margin-bottom: 23px; border-radius: 12px; }
+.motion-home .home-skel-title { width: 180px; max-width: 60%; height: 16px; margin-bottom: 13px; }
+.motion-home .home-skel-card { height: 120px; margin-bottom: 10px; border-radius: 14px; }
+.motion-home .home-skel-draft { height: 95px; border-radius: 10px; }
+
+@media (min-width: 900px) {
+  .motion-home .home-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+}
+@media (max-width: 899px) {
+  /* Stacked under the attention list, the side column is set apart from the cards above it. */
+  .motion-home .home-side { padding-top: 20px; border-top: 1px solid var(--line); }
+}
+@media (min-width: 761px) {
+  /* Two later meetings share the focus's height instead of doubling the strip. */
+  .motion-home .day-later:not(:only-child) { gap: 3px; padding-block: 12px; }
+}
+@media (max-width: 1100px) {
+  .motion-home .attention-row { padding: 16px; }
+  .motion-home .attention-more { padding-inline: 16px; }
+}
+@media (max-width: 1000px) {
+  .motion-home .day-overview.has-later { grid-template-columns: minmax(0, 1fr) 250px; }
+  .motion-home .day-next { gap: 17px; padding: 17px; }
+  .motion-home .day-time { font-size: 27px; }
+  /* The chevron alone says Prepare here; the word stays for screen readers. */
+  .motion-home .day-prepare-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .motion-home .home-col { padding-bottom: 24px; }
+  .motion-home .home-head { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+  .motion-home .home-head > div { flex: 1; }
+  .motion-home .home-date { margin-bottom: 9px; font-size: 10px; }
+  .motion-home .home-head h1 { margin-bottom: 7px; font-size: 29px; }
+  .motion-home .home-sub { font-size: 11px; }
+  .motion-home .home-head .home-link { margin-top: 16px; font-size: 10px; }
+  .motion-home .kitt-entry { margin-bottom: 22px; }
+  .motion-home .kitt-entry-prompt { font-size: 10px; }
+  .motion-home .kitt-input-row { gap: 7px; padding: 10px 9px 10px 12px; }
+  .motion-home .kitt-input-row input { font-size: 12px; }
+  .motion-home .home-notice { padding: 16px; }
+  .motion-home .home-notice p { font-size: 12px; }
+  .motion-home .day-overview { display: block; }
+  .motion-home .day-next { gap: 14px; padding: 16px; }
+  .motion-home .day-time { font-size: 24px; }
+  .motion-home .day-kicker { font-size: 9.5px; }
+  .motion-home .day-next-info strong { font-size: 13px; }
+  .motion-home .day-next-info small { font-size: 10px; }
+  .motion-home .day-later-list { border-left: 0; border-top: 1px solid var(--line); }
+  .motion-home .day-later { display: grid; grid-template-columns: 85px 1fr; gap: 3px 10px; padding: 12px 16px; }
+  .motion-home .day-later > span { grid-row: 1 / 3; padding-top: 2px; }
+  .motion-home .day-later strong { font-size: 11px; }
+  .motion-home .day-later small { font-size: 10px; }
+  .motion-home .prep-panel { padding: 16px; }
+  .motion-home .prep-head { margin-bottom: 4px; }
+  .motion-home .prep-head h2 { font-size: 14px; }
+  .motion-home .prep-close { width: 40px; height: 40px; margin: -9px -10px 0 0; }
+  .motion-home :is(.prep-line, .prep-summary, .prep-state p) { font-size: 12px; }
+  .motion-home .prep-state .home-btn { height: 40px; }
+  .motion-home .home-section-title { margin-bottom: 12px; font-size: 14px; }
+  .motion-home .home-section-head { margin-bottom: 12px; }
+  .motion-home .attention-row { padding: 16px 15px; }
+  .motion-home .attention-more { padding-inline: 15px; }
+  .motion-home .attention-type { font-size: 10px; }
+  .motion-home .home-due { font-size: 10px; }
+  .motion-home .attention-row h3 { font-size: 14px; }
+  .motion-home .attention-bottom { gap: 6px; }
+  .motion-home .attention-bottom :is(.home-btn, .home-btn-quiet) { height: 40px; }
+  .motion-home .attention-bottom .home-btn-quiet { font-size: 11px; }
+  .motion-home .attention-bottom .crm-btn-quiet { height: 40px; font-size: 11px; }
+  /* The second row's buttons are tap targets too, before the CRM's own phone rules (640px) lay the row out. */
+  .motion-home .attention-resolve .crm-btn-quiet { height: 40px; }
+  .motion-home .home-outbox .crm-ink-link { min-height: 40px; }
+  /* The reply box's tools take its whole width, in two lines, and Send a line of its own under them, rather than
+     squeezing into a column beside Send. Its other controls are 40px tap targets, as the card's buttons are. */
+  .motion-home .crm-today-reply .read-reply-ghosts { flex-basis: 100%; }
+  .motion-home .crm-today-reply :is(.read-reply-label button, .crm-ink-link, .read-reply-holds-undo) { min-height: 40px; }
+  .motion-home .home-source-link { min-height: 40px; font-size: 10.5px; }
+  .motion-home .home-drafts-more .home-link { min-height: 40px; }
+  .motion-home .continue-card { padding: 14px 12px; }
+  .motion-home .continue-type { font-size: 9.5px; }
+  .motion-home .continue-card strong { font-size: 12px; }
+  .motion-home .continue-card small { font-size: 10.5px; }
+  .motion-home .continue-card > svg { right: 10px; }
+  .motion-home .home-later > summary { min-height: 48px; font-size: 12px; }
+  .motion-home .home-later > summary small { font-size: 10px; }
+  .motion-home .home-later-row { flex-direction: row; justify-content: space-between; gap: 10px; padding: 12px 0; }
+  .motion-home .home-later-when { font-size: 10px; white-space: nowrap; }
+  .motion-home .home-crm-link { gap: 12px; font-size: 10.5px; line-height: 1.7; }
+  .motion-home .home-crm-link button { min-height: 40px; font-size: 11px; white-space: nowrap; }
+  .motion-home .home-crm-link small { font-size: 10px; }
+  .motion-home .home-review-link { font-size: 11px; }
+  /* In the boxes over Home too, every control is a 40px tap target. */
+  .motion-home-box .home-btn { height: 40px; }
+  .motion-home-box :is(.hold-form-cancel, .hold-form-submit) { min-height: 40px; }
+  .motion-home-box [data-slot="dialog-close"] { top: 4px; right: 4px; width: 40px; height: 40px; }
+  .motion-home-box [data-slot="dialog-header"] { padding-right: 36px; }
+}
+@media (max-width: 599px) {
+  /* A tap target: the same 40px as the buttons around it. */
+  .motion-home .home-more { min-height: 40px; }
+  /* Ask KITT goes icon-only; its aria-label keeps the name. */
+  .motion-home .kitt-ask { width: 38px; height: 38px; padding: 0; }
+  .motion-home .kitt-send-label { display: none; }
+  /* 16px, not the mockup's 12px: iOS Safari zooms the page into any smaller field. The 24px line box
+     and the 38px button keep the row at its height. */
+  .motion-home .kitt-input-row input { font-size: 16px; }
+  /* The same for a card's reply box, over its editor's 14px. */
+  .motion-home .crm-today-reply .read-reply-editor-body { font-size: 16px; }
+}
+/* The CRM's own phone rules (crm.css, 640px) lay out the second row of a card's buttons; these go with them. Spam
+   starts the line Gmail's buttons and the person end, as it starts Gmail's line on the CRM's card; the person goes
+   under them, at the right, when the line is full. */
+@media (max-width: 640px) {
+  .motion-home .attention-end { flex: 1 1 0; gap: 0; }
+  .motion-home .attention-end .crm-card-mail { flex: 0 1 auto; padding-left: 0; border-left: 0; }
+}

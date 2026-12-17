@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/email-outbox",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/holds-expiry",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/crm-sync",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/wave-invoices",
+      "schedule": "17 * * * *"
+    }
+  ]
+}

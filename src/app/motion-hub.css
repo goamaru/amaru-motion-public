@@ -1,0 +1,890 @@
+/* Motion shares Career Hub's Inter typography, warm canvas, red accent,
+   outlined cards and navigation. Legacy screen tokens resolve here so portals,
+   forms and dense calendar/email surfaces use the same theme as the shell. */
+:root {
+  color-scheme: light;
+  --wb-neutral-rgb: 38, 38, 38;
+  --wb-surface-rgb: 255, 255, 255;
+  --hub-canvas: #fbfaf8;
+  --hub-card: #fff;
+  --hub-hover: #f5f2ee;
+  /* The card's words box and its hover, the action strip along its bottom, and the solid primary button. */
+  --hub-bubble: #f4f1ec;
+  --hub-bubble-hover: #eee9e2;
+  --hub-strip: #faf8f5;
+  --hub-primary-fill: #262626;
+  --hub-primary-text: #fffefc;
+  --hub-shadow: 0 1px 3px rgb(38 38 38 / 4%);
+  --ink: #fbfaf8;
+  --ink-2: #fff;
+  --t1: #262626;
+  --t2: #53504d;
+  --t3: #6f6b67;
+  --t4: #76716c;
+  --t5: #d8d2cd;
+  --line: #ebe7e4;
+  --line-strong: #d8d2cd;
+  --fill-1: #f8f6f3;
+  --fill-2: #f2eeea;
+  --fill-3: #ebe7e4;
+  --wb-accent: #dc2626;
+  --wb-accent-82: #b91c1c;
+  --wb-accent-92: #b91c1c;
+  --wb-accent-65: #b91c1c;
+  --wb-accent-12: #dc262614;
+  --wb-accent-20: #dc26261f;
+  --wb-accent-30: #dc262633;
+  --orange: #ad5712;
+  --amber: #95620b;
+  --amber-2: #95620b;
+  --blue: #2563a8;
+  --green: #237548;
+  --red: #b91c1c;
+  --background: var(--hub-canvas);
+  --foreground: var(--t1);
+  --card: var(--hub-card);
+  --card-foreground: var(--t1);
+  --popover: var(--hub-card);
+  --popover-foreground: var(--t1);
+  --primary: #dc2626;
+  --primary-foreground: #fff;
+  --secondary: var(--fill-2);
+  --secondary-foreground: var(--t1);
+  --muted: var(--fill-2);
+  --muted-foreground: var(--t3);
+  --accent: var(--fill-2);
+  --accent-foreground: var(--t1);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: #dc2626;
+}
+.dark {
+  color-scheme: dark;
+  --wb-neutral-rgb: 245, 245, 245;
+  --wb-surface-rgb: 16, 17, 16;
+  --hub-canvas: #000;
+  --hub-card: #101110;
+  --hub-hover: #1c1f1b;
+  --hub-bubble: #161616;
+  --hub-bubble-hover: #202020;
+  --hub-strip: #000000;
+  --hub-primary-fill: #f5f2ee;
+  --hub-primary-text: #262626;
+  --hub-shadow: 0 1px 3px rgb(0 0 0 / 14%);
+  --ink: #000;
+  --ink-2: #101110;
+  --t1: #f5f5f5;
+  --t2: #d2ceca;
+  --t3: #b3aeaa;
+  --t4: #a29c96;
+  --t5: #55504b;
+  --line: #2b2e28;
+  --line-strong: #3b3f37;
+  --fill-1: #191c18;
+  --fill-2: #242822;
+  --fill-3: #30352d;
+  --wb-accent-82: #ff9b94;
+  --wb-accent-92: #ff9b94;
+  --wb-accent-65: #ff9b94;
+  --orange: #f6a765;
+  --amber: #e3b34e;
+  --amber-2: #f2c14e;
+  --blue: #7ea6f0;
+  --green: #72cd98;
+  --red: #ff9b94;
+  --background: var(--hub-canvas);
+  --foreground: var(--t1);
+  --card: var(--hub-card);
+  --card-foreground: var(--t1);
+  --popover: var(--hub-card);
+  --popover-foreground: var(--t1);
+  --primary: #dc2626;
+  --primary-foreground: #fff;
+  --secondary: var(--fill-2);
+  --secondary-foreground: var(--t1);
+  --muted: var(--fill-2);
+  --muted-foreground: var(--t3);
+  --accent: var(--fill-2);
+  --accent-foreground: var(--t1);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: #dc2626;
+}
+
+.motion-app {
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  display: grid;
+  grid-template: "top" 64px "workspace" minmax(0, 1fr) "bottom" 30px / minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--hub-canvas);
+  color: var(--t1);
+  font-feature-settings: "cv11", "ss01";
+}
+.motion-app button:focus-visible, .motion-app a:focus-visible {
+  outline: 2px solid var(--wb-accent);
+  outline-offset: 3px;
+}
+.motion-topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--hub-card);
+}
+/* A newer version is live than the one this window loaded (update-notice.tsx). A row of the shell's own, under the
+   top bar, so it covers nothing; phones put it above their bottom bar (email-phone.css). */
+.motion-app.has-update { grid-template: "top" 64px "update" auto "workspace" minmax(0, 1fr) "bottom" 30px / minmax(0, 1fr); }
+.motion-update {
+  grid-area: update;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 7px 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--hub-card);
+  color: var(--t2);
+  font-size: 13px;
+}
+.motion-update button { height: 30px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 9px; background: transparent; color: var(--t1); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.motion-update button:hover { background: var(--hub-hover); }
+.motion-brand { display: flex; align-items: center; gap: 14px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.motion-brand > span:last-child { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--t2); }
+.motion-brand-divider { width: 1px; height: 20px; background: var(--line-strong); }
+.motion-top-actions { display: flex; align-items: center; gap: 20px; }
+.motion-theme-button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 12px; background: var(--hub-card); color: var(--t2); cursor: pointer; }
+.motion-theme-button svg { width: 16px; height: 16px; }
+.motion-theme-button:hover { background: var(--hub-hover); }
+.motion-account { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: transparent; color: var(--t2); cursor: pointer; }
+.motion-account-name { font-size: 12px; font-weight: 500; }
+.motion-account .avatar { width: 32px; height: 32px; object-fit: cover; background: var(--wb-accent-12); border: 1px solid var(--wb-accent-30); color: var(--wb-accent-82); }
+ .motion-workspace-nav { margin-right: auto; }
+.motion-workspace-trigger { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; font-size: 13px; color: var(--t2); cursor: pointer; }
+.motion-workspace-trigger:hover, .motion-workspace-trigger[data-popup-open] { background: var(--hub-hover); }
+.motion-workspace-trigger strong { font-weight: 600; color: var(--t1); }
+.motion-workspace-caption { color: var(--t3); }
+.motion-workspace-menu { min-width: 230px; background: var(--hub-card); color: var(--t1); padding: 6px; }
+.motion-workspace-menu [role="menuitem"] { gap: 12px; padding: 10px 12px; cursor: pointer; }
+.motion-workspace-menu [aria-current="page"] { background: var(--wb-accent-12); }
+.motion-app > .wb {
+  grid-area: workspace;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "side center right";
+  height: auto;
+  min-height: 0;
+  width: auto;
+  margin: 32px;
+  background: var(--hub-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--hub-shadow);
+  --side-w: 248px;
+  --right-w: 308px;
+}
+.motion-app > .wb.briefing-standalone { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+.motion-app > .wb.motion-kitt-hidden { --side-w: 0px; }
+.motion-app > .wb::before, .motion-app > .wb::after { display: none; }
+.motion-app .glass { background: var(--hub-card); backdrop-filter: none; }
+.motion-app > .wb-bottom { grid-area: bottom; padding: 0 32px; background: var(--hub-card); }
+.motion-app .wb-bottom .status { font-family: var(--font-sans); letter-spacing: 0; font-size: 11px; }
+.motion-app .wb-side, .motion-app .wb-right { background: var(--hub-card); }
+
+/* Screen titles and content keep their existing scrolling/interaction model. */
+.motion-app :is(.hold-col, .set-col, .onb-col, .proj-col, .chat-col) { max-width: 1100px; padding: 32px; }
+.motion-app :is(.hold-title, .set-title, .onb-title, .proj-title, .chat-title) { font-family: var(--font-sans); font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.035em; color: var(--t1); }
+.motion-app :is(.hold-kicker, .set-kicker, .onb-kicker, .proj-kicker, .chat-kicker) { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .13em; color: var(--wb-accent-82); margin-bottom: 12px; }
+.motion-app :is(.hold-subtitle, .set-subtitle, .onb-subtitle, .proj-subtitle, .chat-subtitle) { font-family: var(--font-sans); font-size: 14px; line-height: 1.7; color: var(--t2); }
+.motion-app :is(.read-reply-send, .compose-circle, .hold-form-submit) { border: 1px solid var(--wb-accent); border-radius: 12px; background: var(--wb-accent); color: white; font-weight: 600; }
+.motion-app :is(.read-reply-send, .compose-circle, .hold-form-submit):hover { background: #b91c1c; color: white; }
+.motion-app :is(.tool-chip, .email-hold-trigger) { border-radius: 10px; border-color: var(--line-strong); color: var(--t2); }
+.motion-app :is(.cmd-date, .cmd-date-btn) { color: var(--t1); }
+.motion-app .cmd-date { font-size: 24px; font-weight: 600; }
+.motion-app :is(.cmd-head, .email-top, .email-toolbar) { background: var(--hub-card); }
+.motion-app :is(.mail-sender, .mail-subject) { font-family: var(--font-sans); }
+.motion-app .mail-snip { color: var(--t3); }
+.motion-app :is(.cmd-jump, .kebab-menu, .hs-pop, .tasks-pop, .ff-pop) { background: var(--hub-card); border-color: var(--line-strong); box-shadow: 0 12px 40px rgb(0 0 0 / 12%); }
+.motion-app .cmd-provider button { color: var(--t2); }
+.motion-app .cmd-provider button:is(:hover, .is-active) { color: var(--t1); }
+.motion-app .cmd-evt.is-focus { background: var(--wb-accent-12); }
+.motion-app .cmd-evt.is-focus .cmd-evt-title { color: var(--t1); }
+.motion-app :is(input, textarea, select) { color-scheme: inherit; }
+.light .motion-app .set-integration-icon.is-blue { color: var(--blue); }
+.light .motion-app .avp-error { color: var(--red); }
+
+@media (max-width: 1100px) {
+  .motion-app > .wb { margin: 24px; }
+}
+@media (max-width: 600px) {
+  .motion-topbar { padding: 0 16px; }
+  .motion-account-name { display: none; }
+  .motion-top-actions { gap: 12px; }
+  .motion-workspace-caption, .motion-brand-divider, .motion-brand > span:last-child { display: none; }
+  .motion-workspace-trigger { padding: 8px; gap: 7px; }
+  .motion-topbar { gap: 10px; }
+  .motion-app > .wb { margin: 16px 12px; border-radius: 12px; }
+  .motion-app :is(.hold-col, .set-col, .onb-col, .proj-col, .chat-col) { padding: 20px 16px; }
+  .motion-app :is(.hold-title, .set-title, .onb-title, .proj-title, .chat-title) { font-size: 27px; }
+  .motion-app > .wb-bottom { padding-inline: 16px; }
+  .motion-app .wb-bottom .status { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-app *, .motion-app *::before, .motion-app *::after { scroll-behavior: auto; transition-duration: 0s; }
+}
+
+/* Keep primary content white in light mode, with a warm page around it. */
+.motion-app .wb-center > .bg-\[var\(--ink\)\] { background: var(--hub-card); }
+.motion-app .briefing-standalone .wb-center > .bg-\[var\(--ink\)\] { background: var(--hub-canvas); }
+.motion-app :is(.cmd-kicker, .onb-label, .hold-form-label, .set-section-label) { font-family: var(--font-sans); font-weight: 600; letter-spacing: .1em; color: var(--t3); }
+.motion-app .cmd-new { border-radius: 12px; background: var(--wb-accent); color: #fff; font-weight: 600; }
+.motion-app .cmd-new:hover { background: #b91c1c; }
+.motion-app .chat-tagline { color: var(--t2); font-style: normal; }
+
+/* Email tasks share one compact, legible review pattern, including portals. */
+.email-workflow-dialog { background: var(--hub-card); gap: 20px; padding: 24px; border-radius: 18px; box-shadow: 0 24px 80px rgb(0 0 0 / 16%); }
+.email-workflow-dialog [data-slot="dialog-header"] { gap: 10px; padding-right: 16px; }
+.email-workflow-dialog [data-slot="dialog-title"] { font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
+.email-workflow-dialog [data-slot="dialog-description"] { font-size: 13px; line-height: 1.65; }
+.email-workflow-eyebrow { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--wb-accent-82); }
+.email-workflow-recipient { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 12px; overflow-wrap: anywhere; color: var(--t2); }
+.email-workflow-recipient > span { color: var(--t3); }
+.email-writing-modes { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); background: var(--fill-1); border-radius: 10px; }
+.email-writing-modes button { flex: 1; padding: 9px 4px; border-radius: 7px; font-size: 12px; font-weight: 500; color: var(--t2); cursor: pointer; }
+.email-writing-modes button[aria-pressed="true"] { background: var(--hub-card); color: var(--t1); box-shadow: 0 1px 4px rgb(0 0 0 / 8%); }
+.email-writing-modes button:focus-visible { outline: 2px solid var(--wb-accent); outline-offset: 1px; }
+.email-workflow-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 12px; font-weight: 500; color: var(--t2); }
+.email-workflow-field :is(input, textarea) { background: var(--hub-card); border-radius: 9px; font-weight: 400; }
+.email-workflow-field select, .email-workflow-tone select { height: 38px; min-width: 0; border: 1px solid var(--line-strong); border-radius: 9px; padding: 0 10px; background: var(--hub-card); color: var(--t1); font-size: 13px; font-weight: 400; }
+.email-workflow-tone { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--t2); }
+.email-workflow-help { font-size: 12px; line-height: 1.65; color: var(--t3); }
+.email-workflow-note { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--fill-1); font-size: 12px; line-height: 1.7; color: var(--t2); }
+.email-workflow-note svg { flex-shrink: 0; margin-top: 3px; color: var(--t3); }
+.email-workflow-error { border: 1px solid color-mix(in srgb, var(--red) 25%, transparent); background: color-mix(in srgb, var(--red) 5%, transparent); padding: 12px; border-radius: 9px; color: var(--red); font-size: 12px; line-height: 1.6; }
+.email-workflow-footer { margin: 0 -24px -24px; padding: 16px 24px; justify-content: space-between; background: var(--fill-1); }
+.email-workflow-footer button { border-radius: 9px; min-height: 38px; }
+.email-hold-options { display: grid; gap: 8px; }
+.email-hold-options li { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.email-hold-number { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: var(--fill-2); color: var(--t3); font-size: 12px; }
+.email-hold-options strong { display: block; font-size: 13px; font-weight: 600; }
+.email-hold-options div > span { display: block; margin-top: 4px; font-size: 12px; color: var(--t2); }
+.email-hold-preview { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: var(--t2); }
+.email-hold-preview summary { cursor: pointer; font-weight: 500; }
+.email-hold-preview p { white-space: pre-wrap; line-height: 1.8; overflow-wrap: anywhere; margin-top: 12px; }
+.motion-app .read-reply { padding: 20px; }
+.motion-app .read-reply-card { border-radius: 14px; background: var(--hub-card); }
+.motion-app .read-reply-actions { gap: 12px; align-items: flex-end; }
+.motion-app .read-reply-ghosts { gap: 4px 8px; }
+.motion-app .read-reply-ghost { font-size: 12px; border-radius: 7px; }
+.motion-app .read-reply-ghost.ai { color: var(--wb-accent-82); font-weight: 600; }
+.motion-app :is(.act-btn, .read-reply-ghost):disabled { opacity: .45; cursor: not-allowed; }
+.motion-detail-page { min-height: 100dvh; background: var(--hub-canvas); }
+.motion-detail-card { background: var(--hub-card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--hub-shadow); }
+.motion-detail-page .motion-topbar { min-height: 72px; border-bottom: 1px solid var(--line); }
+.motion-login { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--hub-canvas); }
+.motion-login-card { width: 100%; max-width: 420px; padding: 40px 32px; border: 1px solid var(--line); border-radius: 20px; background: var(--hub-card); box-shadow: var(--hub-shadow); }
+@media (max-width: 600px) {
+  .email-workflow-dialog { gap: 16px; padding: 20px; }
+  .email-workflow-dialog [data-slot="dialog-title"] { font-size: 21px; }
+  .email-workflow-footer { margin: 0 -20px -20px; padding: 14px 20px; }
+  .email-workflow-field textarea { min-height: 150px; }
+  .motion-app .read-reply { padding: 14px 12px; }
+  .motion-login-card { padding: 32px 24px; }
+}
+
+.motion-app .read-reply-send { flex-shrink: 0; margin-left: auto; }
+.motion-app .read-reply-ghosts { flex: 1; }
+
+.motion-detail-card .whisper-heading { color: var(--t3); font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+
+/* Email uses the Career Hub page hierarchy: title, persistent navigation, workspace. */
+.email-workspace { --pad: 20px; display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; gap: 12px; }
+.email-workspace-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-shrink: 0; }
+.email-workspace-heading h1 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.035em; }
+.email-workspace-heading p { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--t3); }
+.email-workspace-actions { display: flex; align-items: center; gap: 12px; }
+.email-compose-button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; background: var(--wb-accent); color: #fff; border: 1px solid var(--wb-accent); border-radius: 10px; padding: 10px 17px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.email-compose-button:hover { background: #b91c1c; }
+.email-folder-bar { display: flex; align-items: center; gap: 12px; flex-shrink: 0; border-bottom: 1px solid var(--line); }
+.email-folder-nav { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-x: auto; }
+.email-folder-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px 13px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--t3); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.email-folder-tab:hover { color: var(--t1); background: var(--fill-1); }
+.email-folder-tab[aria-current="page"] { color: var(--wb-accent-82); border-bottom-color: var(--wb-accent); }
+.email-folder-count { border-radius: 6px; padding: 1px 6px; background: var(--wb-accent-12); color: var(--wb-accent-82); font-size: 11px; }
+.email-folder-more { position: relative; margin-left: auto; flex-shrink: 0; }
+.email-folder-more > button > span { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.email-folder-more .folder-menu { left: 0; right: auto; top: calc(100% + 8px); width: min(280px, calc(100vw - 32px)); max-height: min(560px, 65dvh); overflow-y: auto; background: var(--hub-card); box-shadow: 0 12px 36px rgb(0 0 0 / 14%); }
+.email-folder-more .folder-menu-item > span:not(.ct):not(.dot) { min-width: 0; overflow-wrap: anywhere; }
+.email-workspace-card { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--hub-card); box-shadow: var(--hub-shadow); }
+.email-workspace-panes { display: flex; flex: 1; min-height: 0; min-width: 0; overflow: hidden; }
+.email-detail-pane { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.email-new-message { min-height: 0; overflow-y: auto; }
+.email-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px var(--pad) 16px; }
+.email-list-heading h2 { font-size: 16px; font-weight: 600; margin: 0; color: var(--t1); }
+.email-list-heading > div:first-child { min-width: 0; }
+.email-list-heading h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.email-list-heading span { display: block; margin-top: 3px; font-size: 11px; color: var(--t3); }
+.email-list-controls { display: flex; flex-shrink: 0; }
+.email-workspace .email-search { border-radius: 9px; padding: 9px 11px; background: var(--fill-1); }
+.email-list-filters { display: flex; gap: 3px; padding: 0 var(--pad) 12px; }
+.email-list-filters button { padding: 5px 10px; border-radius: 7px; background: transparent; color: var(--t3); font-size: 12px; cursor: pointer; }
+.email-list-filters button:hover { background: var(--fill-1); }
+.email-list-filters button[aria-pressed="true"] { color: var(--t1); background: var(--fill-2); font-weight: 600; }
+.motion-app .email-workspace .mail-items { padding: 0 8px 12px; border-top: 1px solid var(--line); }
+.motion-app .email-workspace .mail-item { padding: 16px 12px; border-radius: 9px; border-bottom: 1px solid var(--line); }
+.motion-app .email-workspace .mail-item.sel { background: var(--wb-accent-12); }
+.motion-app .email-workspace .mail-sender { font-size: 13px; }
+.motion-app .email-workspace .mail-subj { margin-top: 6px; font-size: 13px; }
+.motion-app .email-workspace .mail-snip { margin-top: 5px; line-height: 1.6; font-size: 12px; }
+.motion-app .email-workspace .read-toolbar { justify-content: flex-start; padding: 9px 16px; }
+.email-toolbar-spacer { flex: 1; }
+.motion-app .email-workspace .read-subject2 { padding: 4px 0 16px; white-space: normal; }
+.motion-app .email-workspace .read-subject2 .sj { font-size: 23px; line-height: 1.35; font-weight: 600; letter-spacing: -.025em; }
+.motion-app .email-workspace .read-from-row { padding: 0 0 20px; white-space: normal; }
+.motion-app .email-workspace .read-body { padding-left: 24px; padding-right: 24px; }
+.motion-app .email-workspace .read-reply { background: var(--fill-1); padding: 16px 20px; max-height: 55%; overflow-y: auto; }
+.motion-app .email-workspace .read-reply-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.read-reply-label strong { font-weight: 600; }
+.read-reply-label button { display: inline-flex; align-items: center; gap: 6px; color: var(--t3); font-size: 12px; cursor: pointer; }
+.motion-app .email-workspace .read-reply-card { padding: 14px; border-radius: 12px; border: 1px solid var(--line-strong); }
+.motion-app .email-workspace .read-reply-actions { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; gap: 8px; }
+.motion-app .email-workspace .read-reply-ghosts { gap: 3px; }
+.motion-app .email-workspace .read-reply-ghost { padding: 7px; }
+.motion-app .email-workspace .read-reply-editor-body { max-height: 190px; overflow-y: auto; }
+.email-workspace .read-empty h2 { font-size: 19px; font-weight: 600; color: var(--t1); margin-bottom: 8px; }
+.email-workspace .read-empty p { font-size: 13px; line-height: 1.7; max-width: 300px; margin: 0 auto; color: var(--t3); }
+.email-workspace-compact .mail-list { width: 100%; border-right: 0; }
+
+@media (max-width: 600px) {
+  .email-workspace { gap: 12px; --pad: 16px; }
+  .email-workspace-heading { gap: 12px; }
+  .email-workspace-heading h1 { font-size: 25px; }
+  .email-workspace-heading p { display: none; }
+  .email-workspace-actions { gap: 6px; }
+  .email-compose-button { padding: 9px 12px; }
+  .email-folder-bar { gap: 4px; }
+  .email-folder-nav { gap: 0; }
+  .email-folder-tab { padding: 10px 9px; font-size: 12px; gap: 6px; }
+  .email-folder-tab > svg { display: none; }
+  .email-folder-more > button > span { max-width: 85px; }
+  .email-workspace-card { border-radius: 12px; }
+  .motion-app .email-workspace .read-toolbar { padding: 8px 10px; gap: 2px; }
+  .motion-app .email-workspace .read-subject2 { padding: 0 0 16px; }
+  .motion-app .email-workspace .read-subject2 .sj { font-size: 21px; }
+  .motion-app .email-workspace .read-from-row { padding: 0 0 14px; }
+  .motion-app .email-workspace .read-body { padding-left: 16px; padding-right: 16px; }
+  .motion-app .email-workspace .read-reply { padding: 14px 12px; }
+}
+
+.motion-app > .wb.email-kitt-hidden { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+.motion-app .wb.email-kitt-hidden .wb-center > div { background: transparent; }
+.email-compose-fields { display: grid; gap: 12px; }
+.email-compose-field { display: grid; gap: 6px; min-width: 0; }
+.email-compose-field > label, .email-compose-field-label { color: var(--t2); font-size: 12px; font-weight: 500; }
+.email-compose-field-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.email-compose-field-label button { color: var(--t3); font-size: 12px; cursor: pointer; }
+.email-compose-copies { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.email-compose-send-later { padding: 12px 0; border-top: 1px solid var(--line); }
+.email-compose-send-later summary { font-size: 12px; font-weight: 500; color: var(--t2); cursor: pointer; }
+.email-compose-send-later > div { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.email-compose-send-later label { font-size: 12px; color: var(--t3); }
+.email-compose-footer { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.email-compose-footer button { border-radius: 8px; min-height: 36px; }
+.email-writing-review { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px; }
+.email-writing-source { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--fill-1); min-width: 0; }
+.email-writing-source h3 { font-size: 12px; font-weight: 600; color: var(--t2); margin-bottom: 10px; }
+.email-writing-source p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.75; color: var(--t3); max-height: 300px; overflow-y: auto; }
+@media (max-width: 600px) {
+  .email-compose-copies, .email-writing-review { grid-template-columns: 1fr; }
+  .email-writing-source p { max-height: 100px; }
+}
+
+.email-new-message { overflow: hidden; }
+.email-new-message .email-compose-fields { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; padding: 2px; }
+.email-new-message .email-compose-fields > * { flex-shrink: 0; }
+.email-new-message .email-compose-footer { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; flex-shrink: 0; }
+.email-new-message > p { padding-top: 10px; flex-shrink: 0; }
+.email-workspace-compact .email-new-message { overflow-y: auto; }
+.email-workspace-compact .email-new-message .email-compose-fields { overflow: visible; flex: none; }
+
+
+/* Calendar and holds follow the same page heading, outlined card and clear actions. */
+.motion-app > .wb:is(.calendar-workspace, .holds-standalone) { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+.motion-app .wb:is(.calendar-workspace, .holds-standalone) .wb-center > div { background: transparent; }
+.motion-app .calendar-workspace .wb-right, .motion-app .calendar-workspace .wb-side { border: 1px solid var(--line); border-radius: 16px; }
+.motion-app .calendar-workspace .wb-center { padding-inline: 0; }
+.motion-app .calendar-workspace:has(.wb-right) .wb-center { margin-right: 16px; }
+.motion-app .calendar-workspace:has(.wb-side) .wb-center { margin-left: 16px; }
+.motion-app .cmd { padding: 0; gap: 20px; }
+.calendar-workspace-heading, .holds-workspace-heading { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 20px; }
+.calendar-workspace-heading h1, .holds-workspace-heading h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.035em; font-weight: 600; }
+.calendar-workspace-heading p, .holds-workspace-heading p { margin-top: 7px; font-size: 13px; line-height: 1.6; color: var(--t3); }
+.calendar-heading-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.calendar-tasks-toggle { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; font-size: 12px; background: var(--hub-card); color: var(--t2); cursor: pointer; }
+.calendar-workspace-card { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; background: var(--hub-card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--hub-shadow); overflow: hidden; }
+/* After a drag: what moved and Undo, in the same inverted bar as Email's on the phone. */
+.cmd-move-notice { --cmd-notice-action: #ff9b94; position: absolute; left: 50%; bottom: 16px; z-index: 30; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; width: max-content; max-width: min(520px, calc(100% - 24px)); min-height: 48px; padding: 4px 4px 4px 16px; border-radius: 14px; background: var(--t1); color: var(--ink); font-size: 13px; box-shadow: 0 10px 30px rgb(0 0 0 / 30%); }
+.dark .cmd-move-notice { --cmd-notice-action: #b62020; }
+.cmd-move-notice > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmd-move-notice > .cmd-move-notice-text { display: flex; }
+.cmd-move-notice-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cmd-move-notice.is-error > span { white-space: normal; padding: 8px 0; line-height: 1.5; }
+.cmd-move-notice > button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--cmd-notice-action); font: inherit; font-weight: 700; cursor: pointer; }
+.cmd-move-notice > button:disabled { cursor: wait; opacity: .7; }
+.cmd-move-notice > button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.cmd-move-notice > .cmd-move-notice-close { display: grid; place-items: center; width: 40px; padding: 0; color: inherit; opacity: .7; }
+.cmd-move-notice-close svg { width: 16px; height: 16px; }
+/* Add to calendar's notice: what went on the calendar and when, with Undo.
+   It floats over the page, so it looks like the calendar's Undo bar. */
+.email-calendar-notice { --cal-notice-action: #ff9b94; position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 90; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; width: max-content; max-width: min(560px, calc(100vw - 24px)); min-height: 52px; padding: 4px 4px 4px 16px; border-radius: 14px; background: var(--t1); color: var(--ink); font-size: 13px; box-shadow: 0 10px 30px rgb(0 0 0 / 30%); }
+.dark .email-calendar-notice { --cal-notice-action: #b62020; }
+.email-calendar-notice-text { display: grid; flex: 1; min-width: 0; padding: 6px 0; line-height: 1.4; }
+.email-calendar-notice-text > span { overflow-wrap: anywhere; }
+.email-calendar-notice-actions { display: flex; gap: 4px; }
+.email-calendar-notice :is(a, button) { display: inline-grid; place-items: center; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--cal-notice-action); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.email-calendar-notice button:disabled { cursor: wait; opacity: .7; }
+.email-calendar-notice :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.email-calendar-notice .email-calendar-notice-close { width: 40px; padding: 0; color: inherit; opacity: .7; }
+.email-calendar-notice-close svg { width: 16px; height: 16px; }
+@media (max-width: 600px) {
+  /* Under the phone's top bar, as the reply bar fills the bottom. Open and
+     Undo take their own row, so the time doesn't wrap beside them. */
+  .email-calendar-notice { top: calc(max(6px, env(safe-area-inset-top)) + 62px); bottom: auto; left: 12px; right: 12px; flex-wrap: wrap; width: auto; max-width: none; transform: none; font-size: 14px; }
+  .email-calendar-notice-text { flex-basis: calc(100% - 44px); }
+  .email-calendar-notice .email-calendar-notice-close { order: 1; align-self: flex-start; }
+  .email-calendar-notice-actions { order: 2; flex-basis: 100%; justify-content: flex-end; }
+}
+.motion-app .calendar-workspace-card .cmd-head { padding: 16px 20px; gap: 12px; min-height: auto; flex-wrap: wrap; border-bottom: 0; }
+.motion-app .calendar-workspace-card .cmd-head-l { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 16px; }
+.motion-app .calendar-workspace-card .cmd-date { font-size: 18px; letter-spacing: -.02em; }
+.motion-app .cmd-seg { border-radius: 9px; padding: 3px; background: var(--fill-1); border: 1px solid var(--line); }
+.motion-app .cmd-seg button { padding: 7px 10px; font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; border-radius: 6px; }
+.motion-app .cmd-seg button.active { background: var(--hub-card); color: var(--t1); box-shadow: 0 1px 3px rgb(0 0 0 / 7%); }
+.calendar-context { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 20px 14px; font-size: 11px; color: var(--t3); border-bottom: 1px solid var(--line); }
+.calendar-context > span { display: inline-flex; align-items: center; gap: 6px; }
+.calendar-workspace-card .cmd-sched { margin-top: 16px; }
+.calendar-agenda { flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px; }
+.calendar-agenda-day { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.calendar-agenda-day:last-child { border-bottom: 0; }
+.calendar-agenda-date { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 12px; color: var(--t2); }
+.calendar-agenda-date strong { font-size: 14px; font-weight: 600; }
+.calendar-agenda-date span { font-size: 12px; color: var(--t3); }
+.calendar-agenda-date small { margin-top: 4px; color: var(--wb-accent-82); font-size: 10px; font-weight: 600; }
+.calendar-agenda-events { display: grid; gap: 8px; }
+.calendar-agenda-event { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--agenda-color); border-radius: 9px; text-align: left; cursor: pointer; }
+.calendar-agenda-event:hover { background: var(--fill-1); }
+.calendar-agenda-event > div { min-width: 0; }
+.calendar-agenda-event > svg { color: var(--t3); flex-shrink: 0; }
+.calendar-agenda-time { font-size: 11px; color: var(--t3); }
+.calendar-agenda-event h3 { font-size: 14px; font-weight: 500; margin-top: 4px; overflow-wrap: anywhere; }
+.calendar-agenda-location { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--t3); margin-top: 8px; overflow-wrap: anywhere; }
+.calendar-agenda-empty, .holds-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 56px 24px; text-align: center; color: var(--t3); }
+.calendar-agenda-empty { flex: 1; }
+.calendar-agenda-empty h2, .holds-empty h2 { font-size: 17px; font-weight: 500; color: var(--t1); }
+.calendar-agenda-empty p, .holds-empty p { font-size: 12px; line-height: 1.7; }
+.holds-workspace { padding: 0 0 24px; }
+.holds-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; font-size: 12px; color: var(--t2); }
+.holds-summary > svg { color: var(--wb-accent-82); }
+.holds-summary-help { margin-left: 8px; color: var(--t3); }
+.holds-workspace-card { border: 1px solid var(--line); border-radius: 16px; background: var(--hub-card); box-shadow: var(--hub-shadow); overflow: hidden; }
+.holds-workspace-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.motion-app .holds-workspace .hold-filters { flex-wrap: wrap; }
+.motion-app .hold-filter { font-family: var(--font-sans); font-size: 12px; padding: 8px 10px; border-radius: 8px; letter-spacing: 0; }
+.holds-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; color: var(--t3); min-width: 0; }
+.holds-search input { min-width: 0; width: 180px; background: transparent; outline: none; font-size: 12px; }
+.holds-search:focus-within { border-color: var(--wb-accent); }
+.holds-collection { padding: 0 20px; }
+.motion-app .holds-workspace .hold-list { margin-top: 0; }
+.motion-app .holds-workspace .hold-row { padding: 20px 0; }
+.motion-app .holds-workspace .hold-name { font-family: var(--font-sans); font-size: 15px; font-weight: 500; }
+.motion-app .holds-workspace .hold-action.release { display: inline-flex; gap: 5px; width: auto; padding: 0 8px; font-size: 11px; border-radius: 8px; }
+.motion-app .holds-workspace .hold-confirm-picker { margin: 0 0 20px; border-radius: 12px; background: var(--fill-1); }
+.hold-detail-context summary { cursor: pointer; font-size: 12px; color: var(--t2); }
+.holds-workspace-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); padding: 14px 20px; color: var(--t3); font-size: 11px; }
+.motion-app .holds-workspace .hold-new { padding: 10px 14px; border-radius: 10px; color: white; background: var(--wb-accent); border-color: var(--wb-accent); font-size: 12px; flex-shrink: 0; }
+.motion-app .holds-workspace .hold-new:hover { background: #b91c1c; }
+.holds-feedback { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; color: var(--t2); background: var(--hub-card); }
+.holds-create-dialog { max-height: calc(100dvh - 40px); overflow-y: auto; }
+.holds-create-fields { display: grid; gap: 18px; }
+.holds-create-fields fieldset legend { margin-bottom: 8px; font-size: 12px; font-weight: 500; color: var(--t2); }
+.holds-create-fields small { color: var(--t3); font-weight: 400; line-height: 1.6; }
+.holds-create-fields .hold-channels { margin: 0; }
+.holds-create-fields .hold-channel { font-family: var(--font-sans); border-radius: 8px; font-size: 12px; }
+.holds-email-preview { padding: 14px; border: 1px solid var(--line); border-radius: 10px; }
+.holds-email-preview summary { cursor: pointer; font-size: 12px; font-weight: 500; color: var(--t2); }
+.holds-email-preview label { margin-top: 12px; }
+.holds-create-dialog :is(input,textarea) { width: 100%; }
+.holds-create-dialog .holds-create-footer { position: sticky; bottom: -24px; }
+.holds-create-dialog .holds-create-footer > div { display: flex; align-items: center; gap: 8px; }
+.email-reply-options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.motion-app .rt-ico.rt-labeled { display: inline-flex; width: auto; gap: 6px; padding: 0 9px; border-radius: 8px; font-size: 12px; }
+.email-search-submit, .email-empty-action, .holds-empty button { font-size: 12px; font-weight: 500; color: var(--wb-accent-82); cursor: pointer; }
+.email-search-submit { padding: 5px; border-radius: 5px; }
+.email-empty-action { display: block; margin: 12px auto 0; }
+@media (max-width: 600px) {
+  .motion-app .cmd { gap: 14px; }
+  .calendar-workspace-heading h1, .holds-workspace-heading h1 { font-size: 25px; }
+  .calendar-workspace-heading p { display: none; }
+  .calendar-heading-actions { gap: 6px; }
+  .calendar-tasks-toggle { padding: 9px; }
+  .calendar-tasks-toggle span { display: none; }
+  .motion-app .calendar-workspace-card .cmd-head { padding: 12px; gap: 12px; }
+  .motion-app .calendar-workspace-card .cmd-head-l { flex-direction: row; justify-content: space-between; width: 100%; gap: 4px; }
+  .motion-app .calendar-workspace-card .cmd-date { font-size: 15px; }
+  .motion-app .calendar-workspace-card .cmd-seg { width: 100%; }
+  .motion-app .calendar-workspace-card .cmd-seg button { flex: 1; }
+  .calendar-context { padding: 0 12px 12px; font-size: 10px; }
+  .cmd-move-notice { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; transform: none; min-height: 52px; font-size: 14px; }
+  .calendar-agenda { padding: 0 14px; }
+  .calendar-agenda-day { grid-template-columns: 1fr; gap: 12px; padding: 18px 0; }
+  .calendar-agenda-date { flex-direction: row; align-items: center; gap: 8px; padding: 0; }
+  .calendar-agenda-date small { margin: 0 0 0 auto; }
+  .holds-workspace-heading { gap: 10px; }
+  .holds-workspace-heading p { font-size: 12px; }
+  .holds-summary { margin-top: 18px; }
+  .holds-summary-help { width: 100%; margin-left: 0; line-height: 1.6; }
+  .holds-workspace-toolbar { padding: 12px; gap: 12px; }
+  .motion-app .holds-workspace .hold-filters { gap: 2px; width: 100%; }
+  .motion-app .hold-filter { padding: 8px; }
+  .holds-search { width: 100%; }
+  .holds-search input { flex: 1; width: 100%; }
+  .holds-collection { padding: 0 14px; }
+  .motion-app .holds-workspace .hold-row { flex-wrap: wrap; gap: 10px; }
+  .holds-workspace .hold-body { min-width: calc(100% - 38px); }
+  .holds-workspace .hold-side { width: 100%; padding-left: 26px; }
+  .holds-workspace .hold-expiry, .holds-workspace .hold-status { margin-right: auto; }
+  .holds-workspace-footer { padding: 14px; }
+  .holds-create-dialog .holds-create-footer { bottom: -20px; }
+  .motion-app .rt-ico.rt-labeled { padding: 0; width: 32px; justify-content: center; }
+  .motion-app .rt-ico.rt-labeled span { display: none; }
+}
+
+.motion-app .calendar-workspace-card .cmd-date-btn { display: inline-flex; align-items: center; gap: 8px; }
+.motion-app .calendar-workspace-card .cmd-date-btn > svg { flex-shrink: 0; }
+.motion-app .calendar-workspace-card .cmd-today { font-family: var(--font-sans); letter-spacing: 0; font-size: 12px; }
+.motion-app .hold-filter { text-transform: none; }
+.motion-app .holds-workspace .hold-sub { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; }
+.holds-create-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--fill-1); border-top: 1px solid var(--line); padding: 16px 24px; margin: 0 -24px -24px; }
+.holds-create-dialog .hold-form-submit { background: var(--wb-accent); color: white; border-color: var(--wb-accent); border-radius: 9px; font-weight: 600; min-height: 38px; }
+.holds-create-dialog .hold-form-submit:hover { background: #b91c1c; }
+@media (max-width: 600px) {
+  .holds-create-footer { padding: 14px 20px; margin: 0 -20px -20px; }
+}
+
+.motion-app .email-workspace .read-reply-label { flex-wrap: wrap; }
+
+
+/* Focused workspaces share the Career Hub heading and card hierarchy. */
+.motion-app > .wb:is(.projects-standalone, .onboarding-standalone, .settings-standalone, .chat-standalone) { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+.motion-app .wb:is(.projects-standalone, .onboarding-standalone, .settings-standalone, .chat-standalone) .wb-center > div { background: transparent; }
+.hub-workspace-heading { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 20px; margin-bottom: 24px; }
+.hub-workspace-heading h1 { font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
+.hub-workspace-heading p { margin-top: 7px; font-size: 13px; line-height: 1.6; color: var(--t3); }
+.hub-workspace-card { border: 1px solid var(--line); border-radius: 16px; background: var(--hub-card); box-shadow: var(--hub-shadow); overflow: hidden; }
+.hub-workspace-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.hub-view-filters { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.hub-view-filters button { padding: 8px 10px; border-radius: 8px; font-size: 12px; color: var(--t3); cursor: pointer; }
+.hub-view-filters button[aria-pressed="true"] { background: var(--wb-accent-12); color: var(--wb-accent-82); }
+.hub-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; color: var(--t3); min-width: 0; }
+.hub-search input { font-size: 12px; background: transparent; outline: none; width: 180px; min-width: 0; }
+.hub-search:focus-within { border-color: var(--wb-accent); }
+.hub-loading { padding: 20px; }
+.hub-workspace-footer { border-top: 1px solid var(--line); padding: 14px 20px; color: var(--t3); font-size: 11px; }
+.hub-workspace-error { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 24px; color: var(--red); font-size: 13px; }
+.hub-workspace-error button { margin-left: auto; text-decoration: underline; cursor: pointer; }
+.hub-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 56px 24px; color: var(--t3); text-align: center; }
+.hub-empty h2 { font-size: 17px; font-weight: 500; color: var(--t1); }
+.hub-empty p { font-size: 13px; line-height: 1.7; }
+.hub-empty button, .hub-text-action { color: var(--wb-accent-82); font-size: 12px; font-weight: 500; cursor: pointer; }
+.hub-primary-action, .hub-secondary-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; }
+.hub-primary-action { color: white; background: var(--wb-accent); border: 1px solid var(--wb-accent); }
+.hub-primary-action:hover { background: #b91c1c; }
+.hub-secondary-action { background: var(--hub-card); color: var(--t2); border: 1px solid var(--line-strong); flex-shrink: 0; }
+.hub-section-nav { display: flex; align-items: center; gap: 4px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.hub-section-nav button { padding: 10px 14px; border-radius: 9px; font-size: 13px; color: var(--t3); white-space: nowrap; cursor: pointer; }
+.hub-section-nav button[aria-pressed="true"] { color: var(--wb-accent-82); background: var(--wb-accent-12); font-weight: 500; }
+.projects-workspace { padding-bottom: 24px; }
+.projects-card .proj-list { padding: 0 20px; margin: 0; }
+.motion-app .projects-workspace .proj-new { background: var(--wb-accent); color: white; border-radius: 10px; padding: 10px 14px; height: auto; flex-shrink: 0; }
+.motion-app .projects-workspace .proj-name { font-family: var(--font-sans); font-size: 16px; font-weight: 500; }
+.motion-app .projects-workspace .proj-row { padding: 22px 0; }
+.motion-app .projects-workspace .proj-sub { font-family: var(--font-sans); font-size: 12px; color: var(--t3); }
+.motion-app .projects-workspace .proj-meta-top { font-family: var(--font-sans); letter-spacing: 0; }
+.motion-app .proj-workspace { padding: 0 0 24px; max-width: none; }
+.motion-app .settings-workspace .set-col { padding: 0 0 24px; max-width: none; }
+.settings-section { background: var(--hub-card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: var(--hub-shadow); }
+.settings-section[hidden], .onb-form[hidden], .onb-output[hidden] { display: none !important; }
+.settings-section h2, .onb-form h2, .onb-preview-heading h2 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.settings-section-desc { margin: 8px 0 22px; font-size: 13px; line-height: 1.7; color: var(--t3); }
+.settings-section .set-section-kicker { margin-top: 0; }
+.settings-section .set-row-title { font-size: 14px; font-weight: 500; }
+.settings-section .set-row-desc { font-size: 12px; line-height: 1.7; }
+.settings-section .set-editor { margin-top: 14px; }
+.settings-section .set-editor-actions { margin-top: 12px; }
+.settings-section .set-booking-value-group { flex-wrap: wrap; justify-content: flex-end; }
+.settings-section .set-signature-preview { font-family: var(--font-sans); font-size: 13px; font-style: normal; }
+.settings-section .set-save-btn { border-radius: 9px; background: var(--wb-accent); color: white; }
+.settings-section .set-edit-btn { font-size: 12px; }
+.settings-section .set-profile-meta { overflow-wrap: anywhere; }
+.settings-section .set-booking-value { font-family: var(--font-sans); }
+.onboarding-workspace .onb-page { padding: 0 0 24px; max-width: none; }
+.onboarding-workspace .onb-shell { display: block; }
+.onboarding-workspace .onb-form { width: 100%; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--hub-card); }
+.onboarding-workspace .onb-desc { max-width: none; font-size: 13px; color: var(--t3); margin-top: 8px; }
+.onboarding-workspace .onb-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.onb-visible-label { display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: var(--t2); }
+.onb-visible-label:last-child { grid-column: 1 / -1; }
+.onboarding-workspace :is(.onb-section-kicker,.onb-field-label) { display: block; font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--t2); margin-top: 22px; }
+.onboarding-workspace .onb-section-kicker--first { margin-top: 0; }
+.onboarding-workspace :is(.onb-input,.onb-textarea) { background: var(--hub-card); border-color: var(--line-strong); border-radius: 9px; font-family: var(--font-sans); }
+.onboarding-workspace .onb-pill { border-radius: 9px; font-size: 12px; }
+.onb-step-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; margin-top: 24px; border-top: 1px solid var(--line); }
+.onb-step-footer > span { color: var(--t3); font-size: 11px; line-height: 1.6; }
+.onb-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.onb-preview-heading p { font-size: 12px; color: var(--t3); margin-top: 8px; }
+.onboarding-workspace .onb-card { background: var(--hub-card); border: 1px solid var(--line); border-radius: 16px; }
+.onboarding-workspace .onb-email-body { font-size: 14px; line-height: 1.8; }
+.onboarding-workspace .onb-output-empty { background: var(--hub-card); border: 1px solid var(--line); }
+.onboarding-workspace :is(.onb-send-btn,.onb-download-btn) { background: var(--wb-accent); color: white; border-radius: 9px; border-color: var(--wb-accent); }
+.onboarding-workspace .onb-recent { border: 1px solid var(--line); border-radius: 16px; background: var(--hub-card); margin-top: 24px; padding: 20px; }
+.onb-recent > summary { cursor: pointer; font-size: 14px; font-weight: 500; }
+.onb-recent > summary > span { margin-left: 12px; color: var(--t3); font-size: 12px; font-weight: 400; }
+.onb-recent[open] > summary { margin-bottom: 20px; }
+.onboarding-workspace .onb-recent-toolbar { gap: 14px; flex-wrap: wrap; }
+.onboarding-workspace .onb-recent-filters { flex-wrap: wrap; }
+.onboarding-workspace .onb-recent-action { width: auto; gap: 6px; padding: 6px 8px; border-radius: 8px; font-size: 11px; }
+.onboarding-workspace .onb-recent-meta { overflow-wrap: anywhere; font-family: var(--font-sans); }
+.onboarding-workspace .onb-recent-name { font-family: var(--font-sans); font-size: 14px; font-weight: 500; }
+.kitt-workspace { gap: 0; }
+.kitt-workspace-card { display: flex; flex-direction: column; flex: 1; min-height: 0; position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--hub-card); }
+.motion-app .kitt-workspace .chat-col { max-width: 880px; padding: 28px 24px; }
+.kitt-workspace .chat-bubble { font-family: var(--font-sans); font-size: 14px; line-height: 1.8; background: var(--fill-1); border: 1px solid var(--line); border-radius: 12px; color: var(--t2); overflow-wrap: anywhere; min-width: 0; }
+.kitt-workspace .chat-bubble.user { background: var(--wb-accent-12); color: var(--t1); border-color: var(--wb-accent-12); }
+.kitt-workspace .chat-bubble :is(table, pre) { display: block; max-width: 100%; overflow-x: auto; }
+.kitt-empty { padding: 42px 0; text-align: center; }
+.kitt-empty h2 { font-size: 22px; font-weight: 500; color: var(--t1); letter-spacing: -.02em; }
+.kitt-empty p { max-width: 440px; margin: 12px auto 0; font-size: 13px; line-height: 1.8; color: var(--t3); }
+.kitt-workspace .chat-composer { padding: 16px 24px 14px; border-top: 1px solid var(--line); background: var(--hub-card); }
+.kitt-workspace .chat-composer-inner { max-width: 880px; }
+.kitt-suggestions summary { font-size: 11px; color: var(--t3); cursor: pointer; margin-bottom: 12px; }
+.kitt-workspace .chat-chip { font-family: var(--font-sans); border-radius: 9px; font-size: 12px; letter-spacing: 0; }
+.kitt-workspace .chat-input-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--hub-card); }
+.kitt-workspace .chat-input-row:focus-within { border-color: var(--wb-accent); }
+.kitt-workspace .chat-input-row textarea { grid-column: 1 / -1; width: 100%; min-height: 44px; max-height: 180px; resize: none; outline: none; background: transparent; font-size: 14px; line-height: 1.7; padding: 0; color: var(--t1); }
+.kitt-workspace .chat-voice { justify-self: start; font-family: var(--font-sans); font-size: 11px; letter-spacing: 0; }
+.kitt-workspace .chat-send { background: var(--wb-accent); color: white; border-radius: 9px; }
+.kitt-input-help { font-size: 10px; color: var(--t3); margin-top: 8px; text-align: right; }
+.kitt-jump { position: absolute; right: 24px; bottom: 240px; display: flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--hub-card); color: var(--t2); font-size: 12px; box-shadow: var(--hub-shadow); cursor: pointer; }
+.chat-error button { margin-left: auto; text-decoration: underline; cursor: pointer; flex-shrink: 0; }
+@media (max-width: 600px) {
+  .hub-workspace-heading { gap: 12px; margin-bottom: 18px; }
+  .hub-workspace-heading h1 { font-size: 25px; }
+  .hub-workspace-heading p { font-size: 12px; }
+  .hub-workspace-toolbar { padding: 12px; }
+  .hub-workspace-toolbar .hub-search, .onb-recent-toolbar .hub-search { width: 100%; }
+  .hub-search input { width: 100%; flex: 1; }
+  .hub-view-filters { gap: 0; }
+  .hub-view-filters button { padding: 8px; }
+  .hub-section-nav { gap: 2px; }
+  .hub-section-nav button { font-size: 12px; padding: 10px; }
+  .hub-secondary-action { font-size: 11px; padding: 9px 10px; }
+  .projects-card .proj-list { padding: 0 16px; }
+  .motion-app .projects-workspace .proj-row { gap: 10px; }
+  .settings-section { padding: 20px 16px; }
+  .settings-section .set-row { flex-wrap: wrap; gap: 12px; }
+  .settings-section .set-booking-value-group { width: 100%; justify-content: flex-start; }
+  .settings-section .set-booking-value { max-width: calc(100% - 46px); }
+  .settings-section .set-booking-value-group > .set-edit-btn { width: 100%; text-align: left; }
+  .onboarding-workspace .onb-form { padding: 20px 16px; }
+  .onboarding-workspace .onb-fields { grid-template-columns: 1fr; }
+  .onb-step-footer { flex-direction: column-reverse; align-items: stretch; }
+  .onb-preview-heading { align-items: flex-start; }
+  .onboarding-workspace .onb-card { padding: 18px 16px; }
+  .onboarding-workspace .onb-contract-row { flex-wrap: wrap; }
+  .onboarding-workspace .onb-recent { padding: 16px; }
+  .onboarding-workspace .onb-recent-row { flex-wrap: wrap; }
+  .onboarding-workspace .onb-recent-side { width: 100%; justify-content: flex-end; }
+  .kitt-workspace .chat-col { padding: 20px 14px; }
+  .kitt-workspace .chat-composer { padding: 12px; }
+  .kitt-workspace .chat-bubble { font-size: 13px; max-width: 100%; }
+  .kitt-workspace .chat-row.kitt > .cmd-kitt { display: none; }
+  .kitt-empty { padding: 24px 0; }
+  .kitt-empty h2 { font-size: 20px; }
+}
+
+/* Email uses the reclaimed workspace for the message itself. */
+.motion-app > .wb.email-kitt-hidden { margin: 16px 24px; }
+.email-heading-location { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.email-heading-location .email-folder-tab { border: 0; padding: 8px 10px; border-radius: 8px; }
+.email-focus-button { display: inline-flex; align-items: center; gap: 7px; padding: 8px; color: var(--t2); font-size: 12px; cursor: pointer; }
+.email-workspace:not(.email-workspace-compact) .mail-list { width: clamp(280px, 25vw, 340px); }
+.motion-app .email-workspace .read-body { min-height: 0; }
+.email-reply-start { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); padding: 14px 24px; flex-shrink: 0; }
+.email-reply-start > button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 9px; font-size: 13px; cursor: pointer; }
+.email-reply-start > button:first-child { font-weight: 600; }
+.email-reply-start > button:disabled { opacity: .45; cursor: not-allowed; }
+.email-reply-start [role="status"] { font-size: 12px; color: var(--t2); }
+@media (max-width: 600px) {
+  .motion-app > .wb.email-kitt-hidden { margin: 10px 8px; }
+  .email-heading-location { gap: 4px; }
+  .email-workspace-heading h1 { display: none; }
+  .email-focus-button > span { display: none; }
+  .email-reply-start { padding: 10px 16px; }
+}
+
+.email-writing-tools { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.email-writing-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.email-writing-options { display: grid; place-items: center; padding: 7px 4px; border-left: 1px solid var(--line); color: var(--t3); cursor: pointer; }
+.email-writing-notice { max-width: 340px; font-size: 11px; line-height: 1.5; color: var(--t3); }
+.email-writing-notice.is-error { color: var(--red); }
+
+.email-compose-address { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.email-compose-address > label, .email-compose-address > button { color: var(--t3); font-size: 12px; }
+.email-compose-address > button { padding: 8px 0; cursor: pointer; }
+.email-compose-address.email-compose-subject { grid-template-columns: 52px minmax(0, 1fr); }
+.email-compose-address > div { min-width: 0; }
+.email-compose-editor { background: var(--hub-card); border-radius: 10px; }
+@media (max-width: 600px) {
+  .email-new-message { padding: 16px; }
+  .email-compose-address { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 6px; }
+  .email-compose-address.email-compose-subject { grid-template-columns: 40px minmax(0, 1fr); }
+}
+
+/* Scheduling: saved meeting types and their booking details. */
+.meeting-type-fields { display: grid; gap: 12px; min-width: 0; }
+.meeting-type-review-link { display: grid; gap: 4px; margin: 0; font-size: 12px; color: var(--t2); overflow-wrap: anywhere; }
+.meeting-type-review-link span { font-size: 11px; color: var(--t3); }
+.meeting-type-loading { display: flex; align-items: center; gap: 6px; color: var(--t3); font-size: 12px; }
+.meeting-type-fields .email-workflow-error button { text-decoration: underline; margin-left: 8px; cursor: pointer; }
+.set-meeting-starters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.set-meeting-starters > span { width: 100%; color: var(--t2); font-size: 12px; }
+.set-meeting-starters button { display: inline-flex; align-items: center; gap: 6px; }
+.set-meeting-type-summary { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.set-meeting-type-chip { display: flex; flex-wrap: wrap; border-radius: 12px; padding: 12px; min-width: 0; }
+.set-meeting-type-chip strong { flex-basis: 100%; font-size: 13px; }
+.set-meeting-chip-link { flex-basis: 100%; overflow-wrap: anywhere; line-height: 1.5; }
+.set-meeting-link-warning { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--fill-1); font-family: var(--font-body); font-size: 12.5px; line-height: 1.5; color: var(--t2); }
+
+.meeting-reply-choice { display: grid; gap: 8px; }
+.meeting-reply-preview { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--hub-card); }
+.meeting-reply-preview textarea { min-height: 130px; font-size: 13px; line-height: 1.7; }
+.meeting-reply-offer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.8; color: var(--t2); margin-top: 14px; }
+
+.meeting-scheduling-dialog { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; max-height: calc(100dvh - 32px); }
+.meeting-scheduling-dialog [data-slot="dialog-header"] { flex-shrink: 0; padding: 20px 40px 16px 24px; border-bottom: 1px solid var(--line); }
+.meeting-dialog-body { display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px; }
+.meeting-scheduling-dialog :is(.email-workflow-footer,.holds-create-footer) { flex-shrink: 0; position: static; margin: 0; padding: 14px 24px; }
+.meeting-scheduling-dialog .holds-create-fields { gap: 16px; }
+.meeting-scheduling-dialog input[type="checkbox"] { width: 14px; height: 14px; flex-shrink: 0; }
+.meeting-verified-options summary { font-size: 12px; color: var(--t2); cursor: pointer; }
+.meeting-verified-options .email-hold-options { margin-top: 12px; }
+@media (max-width: 600px) {
+  .meeting-dialog-body { padding: 16px 20px; }
+  .meeting-scheduling-dialog [data-slot="dialog-header"] { padding: 18px 36px 14px 20px; }
+  .meeting-scheduling-dialog :is(.email-workflow-footer,.holds-create-footer) { padding: 14px 20px; }
+}
+
+/* Guided choices follow Career Hub's activity flow. */
+.meeting-type-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.meeting-type-choice { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--hub-card); color: var(--t1); text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.meeting-type-choice:hover, .meeting-type-choice[aria-pressed="true"] { border-color: var(--wb-accent); background: color-mix(in srgb,var(--wb-accent) 5%,var(--hub-card)); }
+.meeting-type-choice:focus-visible { outline: 2px solid var(--wb-accent); outline-offset: 3px; }
+.meeting-type-choice:disabled { opacity: .5; cursor: default; }
+.meeting-choice-icon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; background: var(--fill-1); color: var(--t2); }
+.meeting-choice-label { display: grid; gap: 5px; min-width: 0; }
+.meeting-choice-label strong { font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.meeting-choice-label small { color: var(--t3); font-size: 11px; }
+.meeting-choice-arrow { flex-shrink: 0; margin-left: auto; color: var(--t3); }
+.meeting-selected-type, .meeting-recipient-summary { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.meeting-selected-type > svg { color: var(--green); flex-shrink: 0; }
+.meeting-selected-type > div, .meeting-recipient-summary > div { display: grid; flex: 1; gap: 4px; min-width: 0; }
+.meeting-selected-type span, .meeting-recipient-summary span { color: var(--t3); font-size: 11px; }
+.meeting-selected-type strong, .meeting-recipient-summary strong { color: var(--t1); font-size: 13px; font-weight: 500; }
+.meeting-selected-type small, .meeting-recipient-summary small { color: var(--t2); font-size: 12px; overflow-wrap: anywhere; }
+.meeting-selected-type button, .meeting-recipient-summary button { color: var(--t2); font-size: 12px; cursor: pointer; padding: 6px; border-radius: 6px; }
+.meeting-selected-type button:hover, .meeting-recipient-summary button:hover { background: var(--fill-1); }
+.meeting-writing-choices { display: flex; gap: 8px; }
+.meeting-meal-choices { flex-wrap: wrap; }
+.meeting-writing-choices button { border: 1px solid var(--line-strong); border-radius: 9px; padding: 9px 12px; font-size: 12px; color: var(--t2); cursor: pointer; }
+.meeting-writing-choices button[aria-pressed="true"] { border-color: var(--wb-accent); color: var(--t1); background: color-mix(in srgb,var(--wb-accent) 5%,var(--hub-card)); }
+.meeting-writing-choices button:focus-visible, .meeting-selected-type button:focus-visible, .meeting-recipient-summary button:focus-visible { outline: 2px solid var(--wb-accent); outline-offset: 3px; }
+.meeting-writing-choices button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 520px) { .meeting-type-choices { grid-template-columns: 1fr; } .meeting-type-choice { min-height: 72px; } }
+
+/* Personal email text size never changes the draft HTML sent to recipients. */
+.email-workspace :is(.read-html, [contenteditable]) { font-size: var(--email-text-size, 15px); line-height: 1.7; }
+.email-text-size-trigger { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; color: var(--t2); font-size: 16px; cursor: pointer; }
+.email-text-size-trigger:hover, .email-text-size-trigger[data-popup-open] { background: var(--fill-1); }
+.email-text-size-popover { width: 230px; padding: 16px; gap: 12px; }
+.email-text-size-popover [data-slot="popover-description"] { font-size: 12px; line-height: 1.5; }
+.email-text-size-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.email-text-size-controls button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
+.email-text-size-controls output { font-size: 15px; font-variant-numeric: tabular-nums; }
+.email-text-size-reset { color: var(--t2); font-size: 12px; text-align: left; cursor: pointer; }
+.email-text-size-popover button:disabled { opacity: .4; cursor: default; }
+.email-text-size-trigger:focus-visible, .email-text-size-popover button:focus-visible { outline: 2px solid var(--wb-accent); outline-offset: 2px; }
+
+/* Voice stays visible and mounted independently of workspace navigation. */
+.kitt-voice-controls { position: relative; flex-shrink: 0; font-size: 11px; color: var(--t2); }
+.kitt-voice-controls summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; }
+.kitt-voice-controls summary::-webkit-details-marker { display: none; }
+.kitt-voice-popover { position: absolute; bottom: 28px; right: 0; width: min(330px, calc(100vw - 32px)); padding: 18px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--hub-card); box-shadow: var(--hub-shadow); font-size: 12px; line-height: 1.6; z-index: 30; }
+.kitt-voice-popover p { margin-top: 8px; }
+.kitt-voice-popover [role="alert"] { color: var(--wb-accent); }
+.kitt-voice-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.kitt-voice-actions button { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 7px; cursor: pointer; }
+.kitt-voice-actions button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 640px) { .motion-app .wb-bottom .next { min-width: 0; overflow: hidden; margin-right: 10px; } }
+
+/* Shared mailbox controls stay available in list, reading, and compact views. */
+.email-mailbox-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; padding: 9px 14px; border-bottom: 1px solid var(--line); flex-shrink: 0; position: relative; z-index: 3; }
+.email-mailbox-controls { display: flex; align-items: center; flex: 1; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.email-mailbox-controls .email-search { flex: 1 1 180px; width: auto; max-width: 340px; min-width: 150px; position: relative; margin: 0; }
+.email-mailbox-controls .email-search input { width: 100%; min-width: 0; }
+.email-mailbox-controls .email-list-filters { padding: 0; flex-shrink: 0; }
+.email-selection-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.email-selection-controls .act-btn { white-space: nowrap; }
+.email-reading-actions { margin-left: auto; min-width: 0; }
+.email-reading-actions[hidden] { display: none; }
+.motion-app .email-workspace .email-reading-actions .read-toolbar { border: 0; padding: 0; flex-wrap: wrap; gap: 6px; }
+.email-category-tabs { display: flex; flex-shrink: 0; gap: 4px; padding: 0 14px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: thin; }
+.email-category-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto; padding: 10px 12px; border-bottom: 2px solid transparent; color: var(--t3); font-size: 12px; cursor: pointer; }
+.email-category-tabs button:hover { background: var(--fill-1); color: var(--t1); }
+.email-category-tabs button[aria-pressed="true"] { border-bottom-color: var(--wb-accent); color: var(--t1); font-weight: 600; }
+.email-category-count { min-width: 3ch; font-size: 10px; font-variant-numeric: tabular-nums; border-radius: 5px; padding: 1px 4px; color: var(--t4); }
+.email-category-count[data-unread="true"] { color: var(--t1); background: var(--fill-2); }
+.email-new-mail { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 12px 10px; padding: 8px 10px; border-radius: 7px; background: var(--wb-accent-12); color: var(--t1); cursor: pointer; font-size: 11px; }
+.email-new-mail > span:last-child { font-weight: 600; }
+.email-mailbox-toolbar .email-new-mail { margin: 0; }
+.email-mailbox-toolbar button:focus-visible, .email-category-tabs button:focus-visible, .email-new-mail:focus-visible { outline: 2px solid var(--wb-accent); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .email-mailbox-toolbar { padding: 8px 10px; gap: 8px; }
+  .email-mailbox-controls { flex-basis: 100%; gap: 6px; }
+  .email-mailbox-controls .email-search { flex-basis: 100%; max-width: none; }
+  .email-reading-actions { width: 100%; }
+  .email-category-tabs { padding: 0 6px; }
+  .email-category-tabs button { padding: 9px 8px; gap: 4px; }
+}
+
+.email-outbox-status { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.email-outbox-trigger { display: inline-flex; align-items: center; gap: 6px; max-width: 230px; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--fill-1); color: var(--t2); font-size: 11px; cursor: pointer; }
+.email-outbox-trigger > svg { flex-shrink: 0; }
+.email-outbox-summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.email-outbox-count { border-radius: 4px; background: var(--fill-2); padding: 0 4px; }
+.email-outbox-cancel { padding: 7px 5px; font-size: 11px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.email-outbox-cancel:disabled, .email-outbox-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.email-outbox-popover { width: min(360px, calc(100vw - 24px)); max-height: min(460px, var(--available-height)); overflow-y: auto; padding: 14px; background: var(--hub-card); color: var(--t1); }
+.email-outbox-items { display: flex; flex-direction: column; gap: 12px; }
+.email-outbox-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; overflow-wrap: anywhere; }
+.email-outbox-item > strong { font-weight: 600; }
+.email-outbox-item > span { font-size: 11px; color: var(--t3); }
+.email-outbox-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.email-outbox-item .email-outbox-error, .email-outbox-error { color: var(--red); }
+.email-outbox-action-error { flex-basis: 100%; max-width: 320px; overflow-wrap: anywhere; font-size: 11px; }
+.email-outbox-notice { max-width: 320px; overflow-wrap: anywhere; font-size: 11px; color: var(--t2); }
+@media (max-width: 600px) {
+  .email-outbox-trigger, .email-outbox-cancel, .email-outbox-actions .act-btn { min-height: 44px; }
+}

@@ -1,0 +1,35 @@
+{
+  "data": {
+    "business": {
+      "invoices": {
+        "pageInfo": { "currentPage": 2, "totalPages": 2 },
+        "edges": [
+          {
+            "node": {
+              "id": "inv-1003",
+              "invoiceNumber": "1003",
+              "invoiceDate": "2026-07-31",
+              "dueDate": "2026-08-30",
+              "status": "PAID",
+              "total": { "minorUnitValue": "30000" },
+              "amountPaid": { "minorUnitValue": "30000" },
+              "amountDue": { "minorUnitValue": "0" },
+              "currency": { "code": "CAD" },
+              "viewUrl": "https://example.test/invoices/inv-1003/view",
+              "modifiedAt": "2026-08-15T17:45:00Z",
+              "customer": { "id": "cust-crestmoor", "name": "Crestmoor Medical School" },
+              "items": [
+                {
+                  "description": "Workshop",
+                  "quantity": "1.00",
+                  "total": { "minorUnitValue": "30000" }
+                },
+                { "description": null, "quantity": "0.5", "total": { "minorUnitValue": "0" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

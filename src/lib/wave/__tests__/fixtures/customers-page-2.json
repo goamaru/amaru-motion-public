@@ -1,0 +1,10 @@
+{
+  "data": {
+    "business": {
+      "customers": {
+        "pageInfo": { "currentPage": 2, "totalPages": 2 },
+        "edges": [{ "node": { "id": "cust-zeta", "name": "Zeta Careers", "email": null } }]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+.section { min-width: 0; margin: 16px 0; }
+.heading { margin-bottom: 12px; }
+.heading h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; color: var(--t1); }
+.heading h3 span { padding: 1px 7px; border-radius: 20px; font-size: 11px; background: var(--fill-2); color: var(--t3); }
+.heading p, .muted, .hint { margin: 6px 0; font-size: 12px; line-height: 1.6; color: var(--t3); }
+.hint { margin-top: 12px; }
+.link { margin-top: 12px; }
+.remove { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 4px; font-size: 12px; color: var(--t3); cursor: pointer; }
+.remove:hover { color: var(--t1); }
+.remove:disabled { opacity: .5; cursor: wait; }
+.remove:focus-visible, .error button:focus-visible { outline: 2px solid var(--t2); outline-offset: 3px; }
+.error { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 12px; }
+.error p { margin: 0; }
+.error button { min-height: 44px; color: var(--t1); text-decoration: underline; cursor: pointer; }

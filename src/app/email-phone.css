@@ -1,0 +1,476 @@
+/* Motion on a phone (600px and narrower): the bottom bar, and Email laid out
+   one screen at a time. Dark mode is true black with near-black rows; light
+   mode keeps the warm paper. Red stays punctuation: the unread dot, the
+   Delete swipe, the pen on Compose. Inputs are 16px so phones don't zoom. */
+
+.phone-email,
+.email-phone,
+.email-phone-sheet,
+.email-phone-drawer {
+  --pe-canvas: var(--hub-canvas);
+  --pe-row: #fff;
+  --pe-row-unread: #fff;
+  --pe-row-line: #ece8e4;
+  --pe-raised: #fff;
+  --pe-raised-line: #e2ddd8;
+  --pe-press: #f2eeea;
+  --pe-text: #262626;
+  --pe-text-2: #4a4744;
+  --pe-muted: #6f6b67;
+  --pe-subtle: #8a847e;
+  --pe-ink-fill: #262626;
+  --pe-ink-text: #fbfaf8;
+  --pe-fab-icon: #ff9b94;
+  --pe-chip-bg: #f4f1ed;
+  --pe-chip-line: #e5e0db;
+  --pe-chip-text: #53504d;
+  --pe-selected: #fbe9e7;
+  --pe-accent: #dc2626;
+  --pe-accent-text: #b91c1c;
+  --pe-star: #b7791f;
+  --pe-bar: #fff;
+  --pe-nav-bg: #fff;
+  --pe-sheet: #fff;
+  --pe-sheet-line: #e2ddd8;
+  --pe-toast-action: #ff9b94;
+  --pe-swipe-trash: #b42323;
+  --pe-swipe-trash-ready: #dc2626;
+  --pe-swipe-move: #7c6b5c;
+  --pe-swipe-move-ready: #5f4f41;
+}
+.dark .phone-email,
+.dark .email-phone,
+.dark .email-phone-sheet,
+.dark .email-phone-drawer {
+  --pe-canvas: #000;
+  --pe-row: #090909;
+  --pe-row-unread: #0d0d0d;
+  --pe-row-line: #1e1e1e;
+  --pe-raised: #151515;
+  --pe-raised-line: #2a2a2a;
+  --pe-press: #1a1a1a;
+  --pe-text: #f5f5f5;
+  --pe-text-2: #d0cbc6;
+  --pe-muted: #a5a09b;
+  --pe-subtle: #8a857f;
+  --pe-ink-fill: #eeeae5;
+  --pe-ink-text: #171717;
+  --pe-fab-icon: #b62020;
+  --pe-chip-bg: #1c1a18;
+  --pe-chip-line: #332e29;
+  --pe-chip-text: #c4bcb3;
+  --pe-selected: #2a1515;
+  --pe-accent: #f05d55;
+  --pe-accent-text: #f2a9a5;
+  --pe-star: #dab675;
+  --pe-bar: #090909;
+  --pe-nav-bg: #0b0b0b;
+  --pe-sheet: #141414;
+  --pe-sheet-line: #34302e;
+  --pe-toast-action: #b62020;
+  --pe-swipe-trash: #8e2020;
+  --pe-swipe-trash-ready: #b12525;
+  --pe-swipe-move: #3a3028;
+  --pe-swipe-move-ready: #5a4737;
+}
+
+/* ─── Shell ─────────────────────────────────────────── */
+.motion-app.is-phone { grid-template-rows: 64px minmax(0, 1fr) auto; }
+.motion-app.phone-email { grid-template: "workspace" minmax(0, 1fr) "bottom" auto / minmax(0, 1fr); background: var(--pe-canvas); }
+.motion-app.phone-email > .motion-topbar { display: none; }
+.motion-app.phone-email > .wb { margin: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--pe-canvas); }
+
+/* The update row (motion-hub.css) sits above the bottom bar on a phone. */
+.motion-app.is-phone.has-update { grid-template: "top" 64px "workspace" minmax(0, 1fr) "update" auto "bottom" auto / minmax(0, 1fr); }
+.motion-app.phone-email.has-update { grid-template: "workspace" minmax(0, 1fr) "update" auto "bottom" auto / minmax(0, 1fr); }
+.motion-app.is-phone > .motion-update { justify-content: space-between; padding: 7px 16px; border-bottom: 0; border-top: 1px solid var(--line); }
+.motion-app.is-phone > .motion-update button { height: 36px; padding: 0 16px; }
+/* With a message open the bottom bar is away, and the row is the last thing on the screen. */
+.motion-app.phone-email:has(.email-phone-layer) > .motion-update { padding-bottom: max(7px, env(safe-area-inset-bottom)); }
+
+.phone-nav {
+  grid-area: bottom;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--hub-card);
+}
+.phone-email .phone-nav { background: var(--pe-nav-bg); border-top-color: var(--pe-row-line); }
+/* A message or a draft takes the whole screen; the bar is back with the list. */
+.motion-app.phone-email:has(.email-phone-layer) > .phone-nav { display: none; }
+.phone-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; padding: 0; border: 0; background: none; color: var(--t3); font-size: 11px; font-weight: 500; cursor: pointer; }
+.phone-nav-icon { position: relative; display: grid; place-items: center; width: 56px; height: 30px; border-radius: 16px; }
+.phone-nav-icon svg { width: 20px; height: 20px; }
+.phone-nav-item[aria-current="page"] { color: var(--t1); font-weight: 600; }
+.phone-nav-item[aria-current="page"] .phone-nav-icon { background: var(--wb-accent-12); color: var(--wb-accent-82); }
+.phone-nav-count { position: absolute; top: -4px; right: 3px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; border-radius: 9px; border: 2px solid var(--hub-card); background: var(--wb-accent); color: #fff; font-size: 10px; font-weight: 700; line-height: 1; }
+.phone-email .phone-nav-count { border-color: var(--pe-nav-bg); }
+.phone-nav-item:focus-visible { outline: 2px solid var(--wb-accent); outline-offset: -2px; border-radius: 12px; }
+
+/* ─── Email on a phone ──────────────────────────────── */
+.motion-app .email-workspace.email-phone { gap: 0; background: var(--pe-canvas); color: var(--pe-text); }
+.email-phone-screen { position: relative; height: 100%; min-height: 0; overflow: hidden; }
+.email-phone-inbox { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; }
+.email-phone-layer { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; min-height: 0; background: var(--pe-canvas); }
+.email-phone :is(button, input, textarea, [contenteditable]):focus-visible { outline: 2px solid var(--pe-accent-text); outline-offset: 2px; }
+
+.email-phone-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--pe-text-2); cursor: pointer; }
+.email-phone-icon svg { width: 22px; height: 22px; }
+.email-phone-icon:active, .email-phone-icon.is-on { background: var(--pe-press); }
+.email-phone-icon:disabled { opacity: .4; cursor: default; }
+.email-phone-icon.is-starred { color: var(--pe-star); }
+
+/* Header */
+.email-phone-head { display: flex; align-items: center; gap: 6px; flex: none; min-height: 64px; padding: max(8px, env(safe-area-inset-top)) 10px 6px; }
+.email-phone-head.is-selecting { gap: 2px; }
+.email-phone-head.is-selecting strong { flex: 1; min-width: 0; padding-left: 4px; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.email-phone-search { position: relative; display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 48px; padding: 0 4px 0 14px; border: 1px solid var(--pe-raised-line); border-radius: 24px; background: var(--pe-raised); }
+.email-phone-search > svg { width: 18px; height: 18px; flex: none; color: var(--pe-muted); }
+.email-phone-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--pe-text); font: inherit; font-size: 16px; }
+.email-phone-search input::placeholder { color: var(--pe-muted); }
+.email-phone-search:focus-within { border-color: var(--pe-accent-text); }
+.email-phone .email-phone-search input:focus-visible { outline: 0; }
+.email-phone-search-action { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--pe-muted); cursor: pointer; }
+.email-phone-search-action svg { width: 19px; height: 19px; }
+.email-phone-search-action.is-kitt { color: var(--pe-accent-text); }
+.email-phone-account { display: grid; place-items: center; flex: none; width: 38px; height: 38px; margin: 0 3px; padding: 0; overflow: hidden; border: 1px solid var(--pe-raised-line); border-radius: 50%; background: var(--pe-chip-bg); color: var(--pe-text-2); font-size: 12px; font-weight: 600; cursor: pointer; }
+.email-phone-account img { width: 100%; height: 100%; object-fit: cover; }
+.email-phone-suggestions { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; width: auto; }
+.email-phone-suggestions .folder-menu-item { width: 100%; min-height: 44px; border: 0; background: transparent; text-align: left; }
+.email-phone-suggestion-kind { flex: none; padding: 2px 6px; border-radius: 4px; background: var(--fill-2); color: var(--t4); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+
+.email-phone-title { display: flex; align-items: center; gap: 10px; flex: none; min-width: 0; padding: 8px 20px 10px; }
+.email-phone-title h1 { margin: 0; min-width: 0; overflow: hidden; color: var(--pe-text); font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -.035em; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-pill { flex: none; padding: 2px 9px; border: 1px solid var(--pe-chip-line); border-radius: 20px; background: var(--pe-chip-bg); color: var(--pe-muted); font-size: 12px; white-space: nowrap; }
+/* Whose mail a search also covered (see /api/email). */
+.email-phone-search-people { flex: none; margin: -4px 20px 8px; color: var(--pe-muted); font-size: 12px; line-height: 1.35; }
+.email-phone-filters { display: flex; gap: 8px; flex: none; padding: 0 16px 12px; overflow-x: auto; scrollbar-width: none; }
+.email-phone-filters::-webkit-scrollbar { display: none; }
+.email-phone-filters button { flex: none; min-height: 36px; padding: 0 16px; border: 1px solid var(--pe-chip-line); border-radius: 18px; background: none; color: var(--pe-text-2); font-size: 13px; cursor: pointer; }
+.email-phone-filters button[aria-pressed="true"] { border-color: var(--pe-ink-fill); background: var(--pe-ink-fill); color: var(--pe-ink-text); font-weight: 600; }
+.email-phone-alert { flex: none; margin: 0 16px 10px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); border-radius: 12px; color: var(--red); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.email-phone-outbox { flex: none; padding: 0 16px; }
+.email-phone-outbox:empty { display: none; }
+.email-phone-outbox .email-outbox-status { margin-bottom: 10px; }
+
+/* List */
+.motion-app .email-phone .email-phone-list { position: relative; display: flex; flex-direction: column; flex: 1; width: 100%; min-height: 0; border: 0; }
+.email-phone-list .email-new-mail { margin: 0 16px 10px; }
+.motion-app .email-phone .email-phone-items { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 112px; border-top: 0; }
+.email-phone-rows { display: flex; flex-direction: column; gap: 1px; overflow: hidden; border-radius: 18px; background: var(--pe-row-line); }
+.email-phone-more { display: flex; justify-content: center; padding: 16px 0 4px; }
+.email-phone-more .act-btn { min-height: 40px; }
+/* Pull to refresh: a spinner in Compose's ink comes down over the top of the
+   list with the finger, its arrows turn Compose's red past the mark, and it
+   spins there while Gmail is asked. */
+.email-phone-pull { position: relative; z-index: 3; flex: none; height: 0; }
+.email-phone-pull-clip { position: absolute; top: 0; right: 0; left: 0; height: 112px; overflow: hidden; pointer-events: none; }
+.email-phone-pull-disc { position: absolute; top: 0; left: 50%; display: grid; place-items: center; width: 40px; height: 40px; margin-left: -20px; border: 1px solid rgb(127 127 127 / 14%); border-radius: 50%; background: var(--pe-ink-fill); color: var(--pe-ink-text); box-shadow: 0 6px 18px rgb(0 0 0 / 28%); opacity: min(1, calc(var(--pull, 0) / 40)); transform: translateY(calc(var(--pull, 0) * 1px - 52px)); transition: transform .2s ease-out, opacity .2s ease-out; }
+.email-phone-pull-disc[data-dragging] { transition: none; }
+.email-phone-pull-disc svg { width: 20px; height: 20px; transform: rotate(calc(var(--pull, 0) * 4deg)); }
+.email-phone-pull-disc[data-ready], .email-phone-pull.is-refreshing .email-phone-pull-disc { color: var(--pe-fab-icon); }
+.email-phone-pull.is-refreshing .email-phone-pull-disc { --pull: 64; }
+/* The spin starts from upright; the turn the pull gave the arrows is dropped. */
+.email-phone-pull.is-refreshing .email-phone-pull-disc svg { transform: none; }
+
+.email-swipe { position: relative; overflow: hidden; background: var(--pe-row); touch-action: pan-y pinch-zoom; }
+.email-swipe.is-leaving { max-height: 0; opacity: 0; transition: max-height .22s ease-in .12s, opacity .2s ease-in .12s; }
+.email-swipe:not(.is-leaving) { max-height: 400px; }
+.email-swipe-under { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; color: #fff; font-size: 12px; font-weight: 600; pointer-events: none; visibility: hidden; }
+.email-swipe-under > span { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.email-swipe-under svg { width: 22px; height: 22px; }
+.email-swipe[data-direction] .email-swipe-under, .email-swipe.is-leaving .email-swipe-under { visibility: visible; }
+.email-swipe[data-direction="left"], .email-swipe.is-leaving { background: var(--pe-swipe-trash); }
+.email-swipe[data-direction="right"] { background: var(--pe-swipe-move); }
+.email-swipe[data-direction="left"][data-ready] { background: var(--pe-swipe-trash-ready); }
+.email-swipe[data-direction="right"][data-ready] { background: var(--pe-swipe-move-ready); }
+.email-swipe[data-direction="left"] .email-swipe-move,
+.email-swipe.is-leaving .email-swipe-move,
+.email-swipe[data-direction="right"] .email-swipe-trash { visibility: hidden; }
+.email-swipe[data-ready] .email-swipe-under svg { transform: scale(1.12); }
+
+.email-phone-row { position: relative; z-index: 1; display: grid; grid-template-columns: 44px minmax(0, 1fr) 36px; grid-template-rows: auto auto; column-gap: 12px; padding: 14px 10px 14px 12px; background: var(--pe-row); transition: transform .18s ease-out; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.email-swipe.is-dragging .email-phone-row { transition: none; }
+.email-swipe.is-leaving .email-phone-row { transform: translateX(-100%); }
+.email-phone-row.unread { background: var(--pe-row-unread); }
+.email-phone-row.selected { background: var(--pe-selected); }
+.email-phone-avatar { grid-column: 1; grid-row: 1 / span 2; align-self: start; display: grid; place-items: center; width: 44px; height: 44px; margin-top: 2px; padding: 0; border: 1px solid rgb(127 127 127 / 8%); border-radius: 50%; background: var(--av-bg); color: var(--av-fg); font-size: 15px; font-weight: 500; cursor: pointer; }
+.email-phone-avatar svg { width: 20px; height: 20px; }
+span.email-phone-avatar { cursor: default; }
+.email-phone-row.selected .email-phone-avatar { border-color: transparent; background: var(--wb-accent); color: #fff; }
+.email-phone-avatar[data-tone="0"] { --av-bg: #f6e7dc; --av-fg: #84461f; }
+.email-phone-avatar[data-tone="1"] { --av-bg: #e2eef2; --av-fg: #2c5866; }
+.email-phone-avatar[data-tone="2"] { --av-bg: #ece6f5; --av-fg: #574577; }
+.email-phone-avatar[data-tone="3"] { --av-bg: #e2efe6; --av-fg: #2d5c3e; }
+.email-phone-avatar[data-tone="4"] { --av-bg: #f2edd9; --av-fg: #66561b; }
+.email-phone-avatar[data-tone="5"] { --av-bg: #f6e4ea; --av-fg: #7a3850; }
+.dark .email-phone-avatar[data-tone="0"] { --av-bg: #34251e; --av-fg: #e0b797; }
+.dark .email-phone-avatar[data-tone="1"] { --av-bg: #202d32; --av-fg: #adcbd2; }
+.dark .email-phone-avatar[data-tone="2"] { --av-bg: #2e2737; --av-fg: #c7b9de; }
+.dark .email-phone-avatar[data-tone="3"] { --av-bg: #22322a; --av-fg: #b7cdbb; }
+.dark .email-phone-avatar[data-tone="4"] { --av-bg: #333023; --av-fg: #d6ca9b; }
+.dark .email-phone-avatar[data-tone="5"] { --av-bg: #35232b; --av-fg: #d8b4c4; }
+
+.email-phone-open { grid-column: 2 / 4; grid-row: 1; display: block; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.email-phone-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.email-phone-sender { flex: 1; min-width: 0; overflow: hidden; color: var(--pe-text); font-size: 15px; font-weight: 450; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-time { display: flex; align-items: center; gap: 6px; flex: none; color: var(--pe-muted); font-size: 12px; white-space: nowrap; }
+.email-phone-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--pe-accent); }
+.email-phone-subject, .email-phone-snippet { display: block; padding-right: 36px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-subject { margin-top: 3px; color: var(--pe-text-2); font-size: 14px; line-height: 1.45; }
+.email-phone-snippet { margin-top: 2px; color: var(--pe-muted); font-size: 13px; line-height: 1.5; }
+.email-phone-row.unread .email-phone-sender { font-weight: 650; }
+.email-phone-row.unread .email-phone-time { color: var(--pe-text); font-weight: 600; }
+.email-phone-row.unread .email-phone-subject { color: var(--pe-text); font-weight: 600; }
+.email-phone-star { grid-column: 3; grid-row: 1; z-index: 2; align-self: end; justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -8px -12px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--pe-subtle); cursor: pointer; }
+.email-phone-star svg { width: 20px; height: 20px; }
+.email-phone-star[aria-pressed="true"] { color: var(--pe-star); }
+.email-phone-chips { grid-column: 2 / 4; grid-row: 2; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin-top: 8px; padding-right: 30px; }
+.email-phone-chips.is-reader { margin: 0 0 18px; padding: 0; }
+.email-phone-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 190px; padding: 2px 8px; overflow: hidden; border: 1px solid var(--pe-chip-line); border-radius: 6px; background: var(--pe-chip-bg); color: var(--pe-chip-text); font-size: 11px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-chip svg { flex: none; width: 12px; height: 12px; }
+.email-phone-chip.is-draft, .email-phone-chip.is-reminder { border-color: color-mix(in srgb, var(--pe-accent-text) 30%, transparent); background: color-mix(in srgb, var(--pe-accent) 9%, transparent); color: var(--pe-accent-text); }
+
+.email-phone-skeleton { display: flex; flex-direction: column; gap: 1px; overflow: hidden; border-radius: 18px; background: var(--pe-row-line); }
+.email-phone-skeleton-row { display: flex; gap: 12px; padding: 16px 12px; background: var(--pe-row); }
+.email-phone-skeleton-row > span { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--pe-chip-bg); }
+.email-phone-skeleton-row > div { display: flex; flex: 1; flex-direction: column; gap: 8px; padding-top: 4px; }
+.email-phone-skeleton-row > div span { height: 10px; border-radius: 5px; background: var(--pe-chip-bg); }
+.email-phone-skeleton-row > div span:nth-child(1) { width: 45%; }
+.email-phone-skeleton-row > div span:nth-child(2) { width: 75%; }
+.email-phone-skeleton-row > div span:nth-child(3) { width: 90%; }
+.email-phone-empty { display: flex; flex-direction: column; align-items: center; padding: 56px 28px; color: var(--pe-muted); font-size: 14px; text-align: center; }
+.email-phone-empty svg { width: 30px; height: 30px; margin-bottom: 12px; }
+.email-phone-empty p { margin: 0 0 6px; }
+.email-phone-empty .email-empty-action { min-height: 40px; font-size: 14px; }
+.email-phone-problem { margin: 8px 8px 0; padding: 16px; border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); border-radius: 14px; color: var(--red); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.email-phone-problem p { margin: 0 0 8px; }
+.email-phone-problem-note { color: var(--pe-muted); font-size: 13px; }
+
+.email-phone-compose { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 22px 0 18px; border: 1px solid rgb(127 127 127 / 14%); border-radius: 18px; background: var(--pe-ink-fill); color: var(--pe-ink-text); font-size: 15px; font-weight: 600; box-shadow: 0 6px 24px rgb(0 0 0 / 24%); cursor: pointer; transition: bottom .18s ease-out; }
+.email-phone-compose svg { width: 20px; height: 20px; color: var(--pe-fab-icon); }
+.email-phone-inbox:has(.email-phone-toast) .email-phone-compose { bottom: 84px; }
+.email-phone-toast { position: absolute; right: 12px; bottom: 12px; left: 12px; z-index: 6; display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 6px 4px 6px 16px; border-radius: 14px; background: var(--pe-ink-fill); color: var(--pe-ink-text); font-size: 14px; box-shadow: 0 10px 30px rgb(0 0 0 / 30%); }
+.email-phone-toast > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-toast > button { min-height: 40px; padding: 0 12px; border: 0; background: none; color: var(--pe-toast-action); font-size: 14px; font-weight: 700; cursor: pointer; }
+.email-phone-toast > .email-phone-toast-close { display: grid; place-items: center; width: 40px; padding: 0; color: inherit; opacity: .7; }
+.email-phone-toast-close svg { width: 18px; height: 18px; }
+/* Over the reader, under its top bar like the error line, clear of the reply actions. */
+.email-phone-toast.is-over { top: calc(max(6px, env(safe-area-inset-top)) + 58px); bottom: auto; z-index: 7; }
+
+/* Reader */
+.email-phone-reader { display: flex; flex: 1; flex-direction: column; min-height: 0; background: var(--pe-canvas); }
+.email-phone-bar { position: relative; display: flex; align-items: center; gap: 2px; flex: none; min-height: 56px; padding: max(6px, env(safe-area-inset-top)) 8px 6px; border-bottom: 1px solid var(--pe-row-line); background: var(--pe-canvas); }
+.email-phone-grow { flex: 1; }
+/* Keep the reader's everyday actions visible with full-size touch targets. */
+.email-phone-bar > .email-phone-icon { flex: none; min-width: 44px; }
+.email-phone-move-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-height: 48px; padding: 0 12px; border: 1px solid var(--pe-raised-line); border-radius: 12px; background: var(--pe-raised); color: var(--pe-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.email-phone-move-button svg { width: 20px; height: 20px; }
+.email-phone-move-button:disabled { opacity: .4; cursor: default; }
+.email-phone-bar .email-pipeline { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--pe-text-2); }
+.email-phone-bar .email-pipeline span { display: none; }
+.email-phone-bar .email-pipeline.is-on { color: var(--pe-accent-text); }
+.email-phone-bar .email-pop { top: 54px; right: 8px; left: 8px; width: auto; max-width: none; }
+/* The browser scrolls the email up and down and zooms it; a sideways drag is
+   left to the page turn. Set on the scroller itself, which would otherwise
+   take sideways drags back for its own scrolling. */
+.motion-app .email-phone .email-phone-reader .read-body { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 20px 28px; touch-action: pan-y pinch-zoom; }
+/* Turning the page: the email follows a sideways finger over the way to the
+   next one, Older on the right and Newer on the left, its arrow inked once
+   letting go would turn it. The email that opens comes in from that side. */
+.email-phone-pager { position: relative; display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; isolation: isolate; }
+.email-phone-pager-page { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; min-height: 0; background: var(--pe-canvas); touch-action: pan-y pinch-zoom; transition: transform .2s cubic-bezier(.2, .7, .3, 1); }
+.email-phone-pager[data-dragging] .email-phone-pager-page { transition: none; }
+.email-phone-pager-under { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: var(--pe-press); color: var(--pe-muted); font-size: 12px; font-weight: 600; pointer-events: none; }
+.email-phone-pager-under > span { display: flex; flex-direction: column; align-items: center; gap: 6px; visibility: hidden; }
+.email-phone-pager[data-direction="newer"] .email-phone-pager-newer,
+.email-phone-pager[data-direction="older"] .email-phone-pager-older { visibility: visible; }
+.email-phone-pager-disc { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--pe-raised-line); border-radius: 50%; background: var(--pe-raised); color: var(--pe-text-2); transition: transform .15s ease-out, background-color .15s ease-out, color .15s ease-out; }
+.email-phone-pager-disc svg { width: 20px; height: 20px; }
+.email-phone-pager[data-ready] .email-phone-pager-under { color: var(--pe-text); }
+.email-phone-pager[data-ready] .email-phone-pager-disc { border-color: transparent; background: var(--pe-ink-fill); color: var(--pe-ink-text); transform: scale(1.08); }
+/* Zoomed in, the browser moves around the email every way; nothing turns. */
+.motion-app .email-phone .email-phone-pager[data-zoomed] .read-body,
+.email-phone-pager[data-zoomed] .email-phone-pager-page { touch-action: auto; }
+.email-phone-read-subject { margin: 0 0 10px; color: var(--pe-text); font-size: 23px; font-weight: 600; line-height: 1.3; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.motion-app .email-phone .email-phone-reader .read-from-row { padding: 0 0 16px; }
+.email-phone-reader .read-empty { flex: 1; }
+.email-phone-replybar { display: flex; flex: none; flex-direction: column; gap: 8px; padding: 10px 14px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--pe-row-line); background: var(--pe-bar); }
+.email-phone-replybar-note { margin: 0; color: var(--pe-muted); font-size: 12px; line-height: 1.5; }
+.email-phone-replybar-note.is-error { color: var(--red); }
+.email-phone-replyrow { display: flex; gap: 8px; }
+
+.email-phone-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--pe-ink-fill); color: var(--pe-ink-text); font-size: 15px; font-weight: 600; cursor: pointer; }
+.email-phone-primary svg { width: 18px; height: 18px; }
+.email-phone-replyrow > .email-phone-primary { flex: 1; min-width: 0; width: auto; }
+.email-phone-primary:disabled, .email-phone-secondary:disabled, .email-phone-square:disabled, .email-phone-send:disabled { opacity: .45; cursor: default; }
+.email-phone-secondary { display: flex; flex: 1; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 46px; padding: 4px 12px; border: 1px solid var(--pe-raised-line); border-radius: 12px; background: none; color: var(--pe-text-2); font-size: 14px; font-weight: 500; line-height: 1.25; text-align: center; cursor: pointer; }
+.email-phone-secondary svg { flex: none; width: 18px; height: 18px; }
+.email-phone-square { display: grid; place-items: center; flex: none; width: 48px; min-height: 46px; border: 1px solid var(--pe-raised-line); border-radius: 12px; background: none; color: var(--pe-text-2); cursor: pointer; }
+.email-phone-square svg { width: 18px; height: 18px; }
+.email-phone-kitt { display: flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-height: 46px; padding: 0 16px; border: 1px solid var(--pe-raised-line); border-radius: 12px; background: none; color: var(--pe-accent-text); font-size: 14px; font-weight: 600; cursor: pointer; }
+.email-phone-kitt svg { width: 17px; height: 17px; }
+.email-phone-kitt.is-compact { min-height: 40px; margin-left: auto; padding: 0 12px; }
+
+/* Composer */
+.email-phone-composer { display: flex; flex: 1; flex-direction: column; min-height: 0; background: var(--pe-canvas); }
+.email-phone-composer-title { flex: 1; min-width: 0; padding-left: 4px; }
+.email-phone-composer-title h2 { margin: 0; overflow: hidden; color: var(--pe-text); font-size: 18px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-composer-title span { display: block; color: var(--pe-muted); font-size: 11px; }
+.email-phone-send { display: flex; align-items: center; gap: 8px; flex: none; min-height: 42px; margin-left: 2px; padding: 0 16px; border: 0; border-radius: 21px; background: var(--pe-ink-fill); color: var(--pe-ink-text); font-size: 14px; font-weight: 600; cursor: pointer; }
+.email-phone-send svg { width: 16px; height: 16px; }
+.email-phone-compose-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 18px 24px; }
+.email-phone-compose-field { display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid var(--pe-row-line); color: var(--pe-text); font-size: 15px; }
+.email-phone-compose-field > span:first-child, .email-phone-compose-field > label { flex: none; width: 40px; color: var(--pe-muted); font-size: 14px; }
+.email-phone-compose-field > .relative { flex: 1; min-width: 0; }
+.email-phone-compose-value { flex: 1; min-width: 0; overflow: hidden; color: var(--pe-text-2); text-overflow: ellipsis; white-space: nowrap; }
+.email-phone .email-phone-recipients { height: 46px; padding: 0; border: 0; background: none; color: var(--pe-text); font-size: 16px; box-shadow: none; }
+.email-phone .email-phone-recipients:focus-visible { outline: 0; box-shadow: none; }
+.email-phone-compose-field:focus-within { border-bottom-color: var(--pe-accent-text); }
+.email-phone-compose-copies { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--pe-muted); font-size: 13px; cursor: pointer; }
+.email-phone-compose-subject { display: block; width: 100%; height: 56px; padding: 0; border: 0; border-bottom: 1px solid var(--pe-row-line); outline: 0; background: none; color: var(--pe-text); font: inherit; font-size: 16px; }
+.email-phone .email-phone-compose-subject:focus-visible { outline: 0; border-bottom-color: var(--pe-accent-text); }
+.email-phone-compose-editor { border: 0; border-radius: 0; background: transparent; }
+.email-phone-compose-editor > div:first-child:not(.relative) { padding-left: 0; padding-right: 0; border-bottom-color: var(--pe-row-line); }
+/* His chosen email text size, never under 16px (phones zoom into smaller fields). */
+.email-phone-compose-editor [contenteditable] { min-height: 34dvh; max-height: none; overflow: visible; padding: 16px 0; color: var(--pe-text); font-size: max(16px, var(--email-text-size, 15px)); line-height: 1.75; }
+.email-phone-bar .email-text-size-trigger { width: 44px; height: 44px; border-radius: 50%; color: var(--pe-text-2); font-size: 17px; }
+.email-phone-read-subject:focus { outline: 0; }
+.email-phone-read-subject:focus-visible { outline: 2px solid var(--pe-accent-text); outline-offset: 4px; border-radius: 4px; }
+.email-phone-compose-editor .pointer-events-none { left: 0; top: 16px; font-size: 16px; }
+.email-phone-compose-note { margin: 16px 0 0; color: var(--pe-muted); font-size: 12px; line-height: 1.5; }
+.email-phone-compose-alert { margin: 12px 0 0; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); border-radius: 10px; color: var(--red); font-size: 13px; line-height: 1.5; }
+.email-phone-compose-alert.is-ok { border-color: color-mix(in srgb, var(--green) 35%, transparent); color: var(--green); }
+.email-phone-compose-alert.is-warn { border-color: color-mix(in srgb, var(--amber) 40%, transparent); color: var(--amber); }
+.email-phone-attachments { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.email-phone-attachment { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 6px 4px 6px 10px; border: 1px solid var(--pe-chip-line); border-radius: 10px; background: var(--pe-chip-bg); color: var(--pe-text); font-size: 13px; }
+.email-phone-attachment > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-attachment small { flex: none; color: var(--pe-muted); font-size: 11px; }
+.email-phone-attachment svg { flex: none; width: 15px; height: 15px; color: var(--pe-muted); }
+.email-phone-attachment button { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border: 0; background: none; color: var(--pe-muted); }
+.email-phone-compose-tools { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 2px; padding: 6px 10px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--pe-row-line); background: var(--pe-bar); }
+.email-phone-compose-tools .email-writing-tools { display: contents; }
+.email-phone-compose-tools .email-writing-controls { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.email-phone-compose-tools .email-writing-notice { order: -1; flex-basis: 100%; padding: 4px 6px 4px; color: var(--pe-muted); font-size: 12px; line-height: 1.45; }
+.email-phone-compose-tools .email-writing-notice.is-error { color: var(--red); }
+.motion-app .email-phone-compose-tools .read-reply-ghost { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-radius: 10px; font-size: 13px; }
+.motion-app .email-phone-compose-tools .read-reply-ghost.ai { background: none; color: var(--pe-accent-text); }
+.email-phone-compose-tools .email-writing-options { display: grid; place-items: center; width: 32px; height: 40px; }
+
+/* Sheets */
+.email-phone-sheet[data-slot="sheet-content"] { gap: 0; max-height: 88dvh; padding: 8px 20px max(20px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--pe-sheet-line); border-radius: 22px 22px 0 0; background: var(--pe-sheet); color: var(--pe-text); }
+.email-phone-sheet-handle { width: 36px; height: 4px; margin: 2px auto 10px; border-radius: 2px; background: var(--pe-sheet-line); }
+.email-phone-sheet-head { display: flex; align-items: center; gap: 8px; margin-right: -10px; }
+.email-phone-sheet-title { flex: 1; min-width: 0; margin: 0; color: var(--pe-text); font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.email-phone-sheet-text { margin: 2px 0 14px; color: var(--pe-muted); font-size: 14px; line-height: 1.6; }
+.email-phone-sheet-list { display: flex; flex-direction: column; }
+.email-phone-sheet-action { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--pe-row-line); background: none; color: var(--pe-text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.email-phone-sheet-action svg { flex: none; width: 20px; height: 20px; color: var(--pe-muted); }
+.email-phone-sheet-action > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-sheet-action small { flex: none; color: var(--pe-muted); font-size: 12px; }
+.email-phone-sheet-action:disabled { opacity: .45; cursor: default; }
+.email-phone-sheet-action.is-danger, .email-phone-sheet-action.is-danger svg { color: var(--red); }
+.email-phone-sheet-row { padding: 12px 4px; border-bottom: 1px solid var(--pe-row-line); }
+.email-phone-sheet-error { margin: 10px 0 0; color: var(--red); font-size: 13px; line-height: 1.5; }
+.email-phone-sheet .email-phone-primary { margin-top: 16px; }
+.email-phone-sheet .email-phone-secondary { width: 100%; margin-top: 14px; }
+.email-phone-field { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--pe-raised-line); border-radius: 12px; outline: 0; background: var(--pe-raised); color: var(--pe-text); font: inherit; font-size: 16px; }
+.email-phone-field:focus-visible { border-color: var(--pe-accent-text); }
+textarea.email-phone-field { min-height: 96px; line-height: 1.5; resize: vertical; }
+.email-phone-label { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0 8px; color: var(--pe-text-2); font-size: 13px; }
+.email-phone-label span { color: var(--pe-muted); }
+.email-phone-move[data-slot="sheet-content"] { height: min(76dvh, calc(var(--email-move-visible-height, 100dvh) - 12px)); max-height: calc(var(--email-move-visible-height, 100dvh) - 12px); overflow: hidden; padding-bottom: max(10px, env(safe-area-inset-bottom)); transition-property: opacity, transform; }
+.email-phone-move.has-keyboard[data-slot="sheet-content"] { height: calc(var(--email-move-visible-height, 100dvh) - 12px); padding-bottom: 8px; }
+.email-phone-move > :not(.email-phone-move-list) { flex-shrink: 0; }
+.email-phone-move-subject { margin: 4px 0 2px; color: var(--pe-muted); font-size: 13px; }
+.email-phone-move-subject summary { display: flex; align-items: center; gap: 8px; min-height: 28px; cursor: pointer; list-style: none; }
+.email-phone-move-subject summary::-webkit-details-marker { display: none; }
+.email-phone-move-subject summary span { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.email-phone-move-subject summary svg { flex: none; width: 14px; height: 14px; }
+.email-phone-move-subject[open] summary span { white-space: normal; overflow-wrap: anywhere; max-height: 4.5em; overflow-y: auto; }
+.email-phone-move-subject[open] summary svg { transform: rotate(180deg); }
+.email-phone-move-where { margin: 0 0 14px; color: var(--pe-muted); font-size: 13px; }
+.email-phone-move-search { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border: 1px solid var(--pe-raised-line); border-radius: 12px; background: var(--pe-raised); }
+.email-phone-move-search:focus-within { border-color: var(--pe-accent-text); outline: 2px solid var(--pe-accent-text); outline-offset: 2px; }
+.email-phone-move-search > svg { flex: none; width: 18px; height: 18px; color: var(--pe-muted); }
+.email-phone-move-search input { flex: 1; min-width: 0; width: 100%; height: 46px; padding: 0; border: 0; background: transparent; color: var(--pe-text); font: inherit; font-size: 16px; }
+.email-phone-move-search input::placeholder { color: var(--pe-muted); }
+.email-phone-move .email-phone-move-search input:focus-visible { outline: none; }
+.email-phone-move-search button { display: grid; place-items: center; min-width: 36px; min-height: 44px; border: 0; background: transparent; color: var(--pe-muted); }
+.email-phone-move-search button svg { width: 18px; height: 18px; }
+.email-phone-move-list { flex: 1; min-height: 0; margin-top: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.email-phone-move-group { display: flex; align-items: center; gap: 7px; margin: 10px 0 4px; color: var(--pe-muted); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.email-phone-move-group svg { width: 13px; height: 13px; }
+.email-phone-move-list .email-phone-sheet-action { padding-block: 12px; }
+.email-phone-move-list .email-phone-sheet-action > span { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+.email-phone-move-folder-name small { display: block; margin-top: 2px; font-size: 11px; }
+.email-phone-move-list .email-phone-sheet-action > .email-phone-move-arrow { width: 16px; height: 16px; }
+.email-phone-move-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; border-top: 1px solid var(--pe-row-line); }
+.email-phone-move-footer button { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--pe-text-2); font: inherit; font-size: 13px; cursor: pointer; }
+.email-phone-move-footer button:disabled { opacity: .5; cursor: default; }
+.email-phone-move-footer .email-phone-move-hide-keyboard { color: var(--pe-accent-text); }
+.email-phone-move-footer svg { width: 17px; height: 17px; }
+.email-phone-reader-navigation { display: flex; gap: 10px; margin: 2px 0 12px; }
+.email-phone-reader-navigation > .email-phone-secondary { margin-top: 0; }
+.email-phone-reader-text-size { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--pe-row-line); padding: 0 4px; color: var(--pe-text); font-size: 15px; }
+.email-phone-reader-text-size .email-text-size-trigger { width: 52px; min-height: 44px; border: 1px solid var(--pe-raised-line); border-radius: 12px; font-size: 17px; }
+.email-phone-snooze .space-y-3 > * + * { margin-top: 14px; }
+.email-phone-snooze button { min-height: 44px; font-size: 14px; }
+/* The sheet's confirm button wears the phone's ink fill, not red. */
+.email-phone-snooze .border-t > [data-slot="button"]:last-child { padding-inline: 18px; background: var(--pe-ink-fill); color: var(--pe-ink-text); }
+.email-phone-snooze input { min-height: 48px; font-size: 16px; }
+
+/* Drawer */
+.email-phone-drawer[data-slot="sheet-content"] { gap: 0; width: min(86vw, 340px); max-width: none; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); overflow-y: auto; border-right: 1px solid var(--pe-sheet-line); border-radius: 0 20px 20px 0; background: var(--pe-sheet); color: var(--pe-text); }
+.email-phone-drawer-brand { display: flex; align-items: center; gap: 10px; padding: 0 0 14px 12px; }
+.email-phone-drawer-brand img { width: 29px; height: 31px; object-fit: contain; }
+.email-phone-drawer-title { flex: 1; color: var(--pe-text); font-size: 17px; font-weight: 600; }
+.email-phone-drawer-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 24px; background: none; color: var(--pe-text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.email-phone-drawer-item svg { flex: none; width: 20px; height: 20px; color: var(--pe-muted); }
+.email-phone-drawer-item > span:not(.email-phone-drawer-dot):not(.email-phone-drawer-count) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.email-phone-drawer-item[aria-current="page"] { background: var(--pe-selected); color: var(--pe-accent-text); font-weight: 600; }
+.email-phone-drawer-item[aria-current="page"] svg { color: var(--pe-accent-text); }
+.email-phone-drawer-item.is-plain { padding-left: 50px; }
+.email-phone-drawer-item:disabled { opacity: .5; }
+.email-phone-drawer-count { margin-left: auto; color: var(--pe-muted); font-size: 13px; }
+.email-phone-drawer-dot { flex: none; width: 10px; height: 10px; margin: 0 5px; border-radius: 50%; }
+.email-phone-drawer-label { margin: 18px 16px 6px; color: var(--pe-muted); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.email-phone-drawer-foot { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--pe-row-line); }
+.email-phone-drawer :is(button):focus-visible, .email-phone-sheet :is(button, input, textarea):focus-visible { outline: 2px solid var(--pe-accent-text); outline-offset: 2px; }
+
+/* Signature editor as its own screen */
+.email-phone-signature { overflow-y: auto; padding-top: env(safe-area-inset-top); }
+
+/* KITT: the email handed over from Email */
+.kitt-context { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.kitt-context-chip { display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--fill-1); color: var(--t1); font-size: 13px; }
+.kitt-context-chip > svg { flex: none; width: 16px; height: 16px; color: var(--wb-accent-82); }
+.kitt-context-chip > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kitt-context-chip small { display: block; color: var(--t3); font-size: 11px; }
+.kitt-context-chip button { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--t3); cursor: pointer; }
+.kitt-context-chip button svg { width: 16px; height: 16px; }
+.motion-app.is-phone .hub-workspace-heading .kitt-voice-popover { top: 28px; bottom: auto; }
+
+@media (max-width: 360px) {
+  .email-phone-head { gap: 2px; padding-inline: 6px; }
+  .email-phone-search { padding-left: 10px; gap: 6px; }
+  .email-phone-row { column-gap: 10px; padding-left: 8px; }
+  .email-phone-title { padding-inline: 16px; }
+  .email-phone-search-people { margin-inline: 16px; }
+  .email-phone-kitt { padding: 0 12px; }
+  .motion-app .email-phone .email-phone-reader .read-body { padding-inline: 16px; }
+  .email-phone-read-subject { font-size: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-phone-row, .email-swipe.is-leaving, .email-phone-compose, .email-phone-pull-disc, .email-phone-pager-page, .email-phone-pager-disc { transition: none; }
+}
+
+/* A problem from the reader or composer, over whichever is showing. */
+.email-phone-alert.is-over { position: absolute; top: calc(max(6px, env(safe-area-inset-top)) + 58px); right: 12px; left: 12px; z-index: 7; display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 6px 8px 14px; background: var(--pe-sheet); box-shadow: 0 10px 28px rgb(0 0 0 / 22%); }
+.email-phone-alert.is-over > span { flex: 1; min-width: 0; }
+.email-phone-alert-action { flex: none; min-height: 36px; padding: 0 10px; border: 1px solid currentColor; border-radius: 9px; background: none; color: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.email-phone-alert-close { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.email-phone-alert-close svg { width: 16px; height: 16px; }
+.email-phone-kitt:disabled { opacity: .45; cursor: default; }
