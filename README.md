@@ -32,4 +32,4 @@ npm test
 
 ## License
 
-No license is granted. You're welcome to read the code; copying or reusing it needs permission.
+MIT. See [LICENSE](LICENSE).
